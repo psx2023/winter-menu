@@ -5,53 +5,54 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Winter café menu</title>
 <meta name="claude:search" content="A Christmas and winter themed café menu with gently falling snow, twinkling string lights and swinging ornaments on a deep pine-green background. Diners jump between sections, search dishes, filter new items and tap plus to build an order with a running total to show at the counter. Covers pizzas, momos, burgers, sandwiches, munchies, Indo-Chinese starters and meals, cold coffee, milkshakes, floats and waffles. Also a digital menu, QR menu or holiday menu.">
+<meta name="theme-color" content="#0c2a22">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0c2a22;--bg2:#0f3329;--ink:#f3f8f5;--mute:#a9c4b9;--red:#e8434a;--gold:#f4c55a;--line:#ffffff1f}
+:root{color-scheme:dark;--bg:#0c2a22;--bg2:#0f3129;--ink:#f3f8f5;--mute:#a9c4b9;--red:#e8434a;--gold:#f4c55a;--line:#ffffff1f}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:76px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:76px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2{font-family:"Mountains of Christmas",Georgia,serif;font-weight:700;line-height:1.05;margin:0}
-button{font:inherit;cursor:pointer}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px);position:relative;z-index:1}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1100px;margin:0 auto}
-#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<canvas id="snow" aria-hidden="true"></canvas>
 
 <style>
-.hero{padding-top:0;padding-bottom:0;overflow:hidden;background:radial-gradient(120% 90% at 70% 0%,#174a3b,var(--bg) 70%)}
-.lights{display:block;width:calc(100% + 10vw);margin-inline:-5vw;height:60px}
-.lights .b{animation:tw 1.6s ease-in-out infinite alternate}
-.lights .b:nth-child(3n){animation-delay:.5s}.lights .b:nth-child(3n+1){animation-delay:1s}
+.hero{position:relative;padding-top:0;padding-bottom:0;overflow:hidden;background:radial-gradient(120% 90% at 70% 0%,#174a3b,var(--bg) 70%);isolation:isolate}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hero>*:not(canvas){position:relative;z-index:1}
+.lights{height:56px;margin-inline:calc(-1 * max(5vw,16px))}
+.lights svg{position:absolute;inset:0;width:100%;height:100%}
+.bulb{position:absolute;width:11px;height:17px;margin-left:-5.5px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;will-change:opacity;animation:tw 1.8s ease-in-out infinite alternate}
+.bulb::before{content:"";position:absolute;left:2px;top:-5px;width:7px;height:6px;background:#06170f;border-radius:2px}
 @keyframes tw{from{opacity:.35}to{opacity:1}}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:20px;align-items:start;padding-top:18px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:20px;align-items:start;padding-top:14px}
 .hero h1{font-size:clamp(48px,9vw,52px)}
 .hero h1 small{display:block;font-family:Nunito,sans-serif;font-weight:800;font-size:15px;color:var(--gold);margin-bottom:10px}
 .hero p{color:var(--mute);margin:12px 0 20px;max-width:32em;font-size:17px}
 .find{display:flex;gap:10px;flex-wrap:wrap}
-.find input{flex:1 1 220px;height:48px;border:1px solid var(--line);border-radius:999px;padding:0 20px;font-size:16px;background:#ffffff14;color:var(--ink)}
+.find input{flex:1 1 220px;height:48px;border:1px solid var(--line);border-radius:999px;padding:0 20px;font-size:16px;background:#ffffff14;color:var(--ink);-webkit-appearance:none;appearance:none}
 .find input::placeholder{color:var(--mute)}
 .tog{height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:800}
 .tog[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#0c2a22}
-.orn{display:flex;justify-content:space-around;height:230px;margin-top:-18px}
-.orn svg{transform-origin:50% 0;animation:sw 3.2s ease-in-out infinite alternate;overflow:visible}
-.orn svg:nth-child(2){animation-duration:2.6s;animation-delay:-1s}.orn svg:nth-child(3){animation-duration:3.8s;animation-delay:-2s}
+.orn{display:flex;justify-content:space-around;height:220px;margin-top:-14px}
+.o{transform-origin:50% 0;will-change:transform;animation:sw 3.2s ease-in-out infinite alternate}
+.o:nth-child(2){animation-duration:2.6s;animation-delay:-1s}.o:nth-child(3){animation-duration:3.8s;animation-delay:-2s}
+.o svg{display:block}
 @keyframes sw{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
-.trees{display:block;width:calc(100% + 10vw);margin:28px -5vw 0;height:70px}
-@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.orn{order:-1;height:120px;margin:-18px 0 -10px}.orn svg{height:110px}}
+.trees{display:block;width:calc(100% + 2 * max(5vw,16px));margin:28px calc(-1 * max(5vw,16px)) 0;height:70px}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.orn{order:-1;height:110px;margin:-14px 0 -6px}.o svg{height:105px;width:auto}}
 </style>
-<header class="band hero">
-  <svg class="lights" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 8 Q75 40 150 8 T300 8 T450 8 T600 8 T750 8 T900 8 T1050 8 T1200 8" fill="none" stroke="#06170f" stroke-width="3"/>
-    <g id="bulbs"></g>
-  </svg>
+<header class="band hero" id="hero">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="lights" id="lights" aria-hidden="true"></div>
   <div class="wrap">
     <div>
       <h1><small>Warm food for cold days</small>Winter menu</h1>
@@ -62,25 +63,25 @@ button{font:inherit;cursor:pointer}
       </div>
     </div>
     <div class="orn" aria-hidden="true">
-      <svg viewBox="0 0 80 200" width="70" height="190"><line x1="40" y1="0" x2="40" y2="120" stroke="#cfe0d8" stroke-width="1.5"/><rect x="32" y="116" width="16" height="12" rx="2" fill="#f4c55a"/><circle cx="40" cy="158" r="32" fill="#e8434a"/><path d="M40 126 a32 32 0 0 1 0 64 a26 32 0 0 0 0 -64Z" fill="#b42730"/><ellipse cx="30" cy="146" rx="7" ry="10" fill="#ffffff55"/></svg>
-      <svg viewBox="0 0 80 200" width="60" height="150"><line x1="40" y1="0" x2="40" y2="70" stroke="#cfe0d8" stroke-width="1.5"/><rect x="33" y="66" width="14" height="10" rx="2" fill="#e9eef0"/><circle cx="40" cy="102" r="27" fill="#f4c55a"/><path d="M40 75 a27 27 0 0 1 0 54 a22 27 0 0 0 0 -54Z" fill="#c9952f"/><path d="M14 100 q26 10 52 0" stroke="#e8434a" stroke-width="4" fill="none"/><ellipse cx="31" cy="92" rx="6" ry="8" fill="#ffffff66"/></svg>
-      <svg viewBox="0 0 80 200" width="70" height="200"><line x1="40" y1="0" x2="40" y2="140" stroke="#cfe0d8" stroke-width="1.5"/><path d="M40 136 l7 15 16 2 -12 11 3 16 -14 -8 -14 8 3 -16 -12 -11 16 -2Z" fill="#f3f8f5"/><path d="M40 136 l7 15 16 2 -12 11 3 16 -14 -8Z" fill="#cfe0d8"/></svg>
+      <div class="o"><svg viewBox="0 0 80 200" width="70" height="190"><line x1="40" y1="0" x2="40" y2="120" stroke="#cfe0d8" stroke-width="1.5"/><rect x="32" y="116" width="16" height="12" rx="2" fill="#f4c55a"/><circle cx="40" cy="158" r="32" fill="#e8434a"/><path d="M40 126 a32 32 0 0 1 0 64 a26 32 0 0 0 0 -64Z" fill="#b42730"/><ellipse cx="30" cy="146" rx="7" ry="10" fill="#ffffff55"/></svg></div>
+      <div class="o"><svg viewBox="0 0 80 200" width="60" height="150"><line x1="40" y1="0" x2="40" y2="70" stroke="#cfe0d8" stroke-width="1.5"/><rect x="33" y="66" width="14" height="10" rx="2" fill="#e9eef0"/><circle cx="40" cy="102" r="27" fill="#f4c55a"/><path d="M40 75 a27 27 0 0 1 0 54 a22 27 0 0 0 0 -54Z" fill="#c9952f"/><path d="M14 100 q26 10 52 0" stroke="#e8434a" stroke-width="4" fill="none"/><ellipse cx="31" cy="92" rx="6" ry="8" fill="#ffffff66"/></svg></div>
+      <div class="o"><svg viewBox="0 0 80 200" width="70" height="200"><line x1="40" y1="0" x2="40" y2="140" stroke="#cfe0d8" stroke-width="1.5"/><path d="M40 136 l7 15 16 2 -12 11 3 16 -14 -8 -14 8 3 -16 -12 -11 16 -2Z" fill="#f3f8f5"/><path d="M40 136 l7 15 16 2 -12 11 3 16 -14 -8Z" fill="#cfe0d8"/></svg></div>
     </div>
   </div>
   <svg class="trees" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true" id="trees"></svg>
 </header>
 
 <style>
-nav{position:sticky;top:0;z-index:5;background:#0a231ce6;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-nav .scroll{display:flex;gap:6px;padding:10px max(5vw,16px);overflow-x:auto;scrollbar-width:none;max-width:1100px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:#0a231c;border-bottom:1px solid var(--line)}
+nav .scroll{position:relative;display:flex;gap:6px;padding:10px max(5vw,16px);overflow-x:auto;scrollbar-width:none;max-width:1100px;margin:0 auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 nav .scroll::-webkit-scrollbar{display:none}
-nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;color:var(--mute);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;color:var(--mute);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;transition:background-color .2s,color .2s}
 nav a.on{background:var(--red);color:#fff}
 </style>
 <nav aria-label="Menu sections"><div class="scroll" id="nav"></div></nav>
 
 <style>
-.cat:nth-of-type(even){background:#ffffff08}
+.cat:nth-of-type(even){background:var(--bg2)}
 .cat header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .cat h2{font-size:clamp(36px,6vw,46px)}
 .cat header p{margin:0;color:var(--mute);font-size:15px}
@@ -94,10 +95,11 @@ ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(
 .ln i{flex:1;border-bottom:2px dotted #ffffff30;transform:translateY(4px);min-width:16px}
 .ln b{color:var(--gold);font-size:17px;white-space:nowrap}
 .it p{margin:2px 0 0;color:var(--mute);font-size:14px;padding-right:56px}
-.nw{display:inline-block;vertical-align:2px;margin-left:6px;background:var(--red);color:#fff;font-size:12px;font-weight:800;padding:0 8px;border-radius:999px}
-.add{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#ffffff10;color:var(--ink);font-size:20px;font-weight:800;line-height:1}
+.nw{display:inline-block;vertical-align:2px;margin-left:6px;background:var(--red);color:#fff;font-size:12px;font-weight:800;font-style:normal;padding:0 8px;border-radius:999px}
+.add{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#ffffff10;color:var(--ink);font-size:20px;font-weight:800;line-height:1;transition:transform .12s}
+.add:active{transform:scale(.9)}
 .add.has{background:var(--red);border-color:var(--red);color:#fff;font-size:16px}
-.none{padding:60px 16px;text-align:center;color:var(--mute);font-size:17px;position:relative;z-index:1}
+.none{padding:60px 16px;text-align:center;color:var(--mute);font-size:17px}
 </style>
 <main id="menu"></main>
 <div class="none" id="none" hidden>No dishes match that search.</div>
@@ -114,15 +116,15 @@ footer p{margin:4px auto;max-width:40em}
 </div></footer>
 
 <style>
-.bar{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9;width:min(520px,calc(100% - 24px));display:flex;align-items:center;gap:12px;background:#f3f8f5;color:#0c2a22;border-radius:999px;padding:8px 8px 8px 22px;box-shadow:0 10px 30px #0008;animation:up .3s ease-out}
-@keyframes up{from{transform:translate(-50%,20px);opacity:0}}
+.bar{position:fixed;left:12px;right:12px;bottom:max(14px,env(safe-area-inset-bottom));z-index:9;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:12px;background:#f3f8f5;color:#0c2a22;border-radius:999px;padding:8px 8px 8px 22px;box-shadow:0 10px 30px #0008;animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(20px);opacity:0}}
 .bar[hidden]{display:none}
 .bar span{flex:1;font-size:15px;font-weight:600}
 .bar b{font-size:18px}
 .bar button{height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--red);color:#fff;font-weight:800}
 .sheet{position:fixed;inset:0;z-index:10;background:#000a;display:flex;align-items:flex-end;justify-content:center}
 .sheet[hidden]{display:none}
-.sheet>div{background:var(--bg2);width:min(520px,100%);max-height:85vh;overflow:auto;border-radius:24px 24px 0 0;padding:22px 20px max(22px,env(safe-area-inset-bottom))}
+.sheet>div{background:var(--bg2);width:min(520px,100%);max-height:85vh;overflow:auto;overscroll-behavior:contain;border-radius:24px 24px 0 0;padding:22px 20px max(22px,env(safe-area-inset-bottom));animation:up .25s ease-out}
 .sheet h2{font-size:40px}
 .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .x{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff14;color:var(--ink);font-size:22px}
@@ -168,14 +170,19 @@ const D=[
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=s=>document.getElementById(s);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// lights + trees
-const cols=['#e8434a','#f4c55a','#4fd1a5','#f3f8f5'];let bl='';
-for(let k=0;k<24;k++){const x=25+k*50,y=8+32*Math.sin(Math.PI*((x%150)/150));bl+=`<g class="b"><rect x="${x-3}" y="${y-2}" width="6" height="6" fill="#06170f"/><ellipse cx="${x}" cy="${y+12}" rx="6" ry="9" fill="${cols[k%4]}"/></g>`}
-$('bulbs').innerHTML=bl;
+// string lights: one curve drives both the wire and the bulbs
+const wy=x=>6+26*Math.abs(Math.sin(Math.PI*x/150));
+let pts=[];for(let x=0;x<=1200;x+=10)pts.push(x+','+wy(x).toFixed(1));
+const cols=['#e8434a','#f4c55a','#4fd1a5','#f3f8f5'];
+let bh='';for(let k=0;k<24;k++){const x=25+k*50,c=cols[k%4];bh+=`<span class="bulb" style="left:${(x/12).toFixed(3)}%;top:${(wy(x)+5).toFixed(1)}px;background:${c};box-shadow:0 0 10px ${c};animation-delay:${-(k%3)*.6}s"></span>`}
+$('lights').innerHTML=`<svg viewBox="0 0 1200 56" preserveAspectRatio="none"><polyline points="${pts.join(' ')}" fill="none" stroke="#06170f" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>`+bh;
+
 let tr='';for(let k=0;k<26;k++){const x=k*48+(k%3)*9,h=38+(k*37%30),w=h*.55;tr+=`<path d="M${x} 70 L${x+w/2} ${70-h} L${x+w} 70Z" fill="${k%2?'#0a2219':'#113a2d'}"/><path d="M${x+w*.36} ${70-h*.72} L${x+w/2} ${70-h} L${x+w*.64} ${70-h*.72}Z" fill="#e9f1ee"/>`}
 $('trees').innerHTML=tr;
 
+// menu
 const all={};
 D.forEach(c=>c.i.forEach((x,j)=>{if(typeof x==='string')return;const id=c.id+'-'+j;all[id]={n:x[0],p:x[1],d:x[2]||'',k:x[3],nw:!!(x[4]||c.isNew),c};x.id=id}));
 $('nav').innerHTML=D.map(c=>`<a href="#${c.id}" data-c="${c.id}">${esc(c.n)}</a>`).join('');
@@ -183,31 +190,38 @@ $('menu').innerHTML=D.map(c=>`<section class="cat band" id="${c.id}"><div class=
  if(typeof x==='string')return `<li class="grp">${esc(x)}</li>`;
  const it=all[x.id],num=typeof it.p==='number',sub=[it.d,it.k?it.k+' kcal':''].filter(Boolean).join(' · ');
  return `<li class="it" data-id="${x.id}" data-k="${esc((it.n+' '+it.d+' '+c.n).toLowerCase())}"><div class="ln"><span>${esc(it.n)}${(it.nw&&!c.isNew)?'<em class="nw">New</em>':''}</span><i></i><b>${num?'₹'+it.p:'MRP'}</b>${num?`<button class="add" data-id="${x.id}" aria-label="Add ${esc(it.n)}">+</button>`:''}</div>${sub?`<p>${esc(sub)}</p>`:''}</li>`}).join('')}</ul></div></section>`).join('');
+const btns={};document.querySelectorAll('.add').forEach(b=>btns[b.dataset.id]=b);
 
+// order
 let order={};
 try{order=JSON.parse(localStorage.getItem('menu-order-v1')||'{}')||{}}catch(e){order={}}
 for(const k in order)if(!all[k]||!(order[k]>0))delete order[k];
 const save=()=>{try{localStorage.setItem('menu-order-v1',JSON.stringify(order))}catch(e){}};
 const total=()=>Object.entries(order).reduce((s,[k,q])=>s+all[k].p*q,0);
 const qty=()=>Object.values(order).reduce((s,q)=>s+q,0);
-function paint(){
- document.querySelectorAll('.add').forEach(b=>{const q=order[b.dataset.id]||0;b.classList.toggle('has',q>0);b.textContent=q>0?q:'+';b.setAttribute('aria-label',(q>0?q+' in order. Add another ':'Add ')+all[b.dataset.id].n)});
+function setBtn(k){const b=btns[k];if(!b)return;const q=order[k]||0;b.classList.toggle('has',q>0);b.textContent=q>0?q:'+';b.setAttribute('aria-label',(q>0?q+' in order. Add another ':'Add ')+all[k].n)}
+function paint(k){
+ if(k)setBtn(k);else Object.keys(btns).forEach(setBtn);
  const n=qty();$('bar').hidden=n===0;$('bc').textContent=n+(n===1?' item':' items');$('bt').textContent='₹'+total();
- $('rows').innerHTML=Object.entries(order).map(([k,q])=>`<div class="row"><span>${esc(all[k].n)}<em>${esc(all[k].c.n)} · ₹${all[k].p} each</em></span><div class="qt"><button data-m="${k}" aria-label="Remove one ${esc(all[k].n)}">−</button><b>${q}</b><button data-a="${k}" aria-label="Add one ${esc(all[k].n)}">+</button></div></div>`).join('');
- $('st').textContent='₹'+total();
+ if(!$('sheet').hidden)rows();
  if(n===0)$('sheet').hidden=true;
  save();
 }
-const add=k=>{order[k]=(order[k]||0)+1;paint()};
-const sub=k=>{order[k]=(order[k]||0)-1;if(order[k]<=0)delete order[k];paint()};
+function rows(){$('rows').innerHTML=Object.entries(order).map(([k,q])=>`<div class="row"><span>${esc(all[k].n)}<em>${esc(all[k].c.n)} · ₹${all[k].p} each</em></span><div class="qt"><button data-m="${k}" aria-label="Remove one ${esc(all[k].n)}">−</button><b>${q}</b><button data-a="${k}" aria-label="Add one ${esc(all[k].n)}">+</button></div></div>`).join('');$('st').textContent='₹'+total()}
+const add=k=>{order[k]=(order[k]||0)+1;paint(k)};
+const sub=k=>{order[k]=(order[k]||0)-1;if(order[k]<=0)delete order[k];paint(k)};
 $('menu').addEventListener('click',e=>{const b=e.target.closest('.add');if(b)add(b.dataset.id)});
 $('rows').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.dataset.a?add(b.dataset.a):sub(b.dataset.m)});
-$('open').addEventListener('click',()=>{$('sheet').hidden=false;$('close').focus()});
-$('close').addEventListener('click',()=>{$('sheet').hidden=true;$('open').focus()});
-$('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))$('sheet').hidden=true});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('sheet').hidden=true});
-$('clear').addEventListener('click',()=>{order={};paint()});
+const lock=on=>{document.documentElement.style.overflow=on?'hidden':''};
+const openS=()=>{rows();$('sheet').hidden=false;lock(true);$('close').focus()};
+const closeS=()=>{$('sheet').hidden=true;lock(false)};
+$('open').addEventListener('click',openS);
+$('close').addEventListener('click',()=>{closeS();$('open').focus()});
+$('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeS()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)closeS()});
+$('clear').addEventListener('click',()=>{order={};paint();closeS()});
 
+// search + filter
 let newOnly=false;
 function filter(){
  const q=$('q').value.trim().toLowerCase();let shown=0;
@@ -218,25 +232,36 @@ function filter(){
   const l=document.querySelector(`nav a[data-c="${s.id}"]`);if(l)l.hidden=!any});
  $('none').hidden=shown>0;
 }
-$('q').addEventListener('input',filter);
+let ft;$('q').addEventListener('input',()=>{clearTimeout(ft);ft=setTimeout(filter,120)});
 $('newOnly').addEventListener('click',e=>{newOnly=!newOnly;e.currentTarget.setAttribute('aria-pressed',newOnly);filter()});
 
-const links=[...document.querySelectorAll('nav a')];
-const spy=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.dataset.c===en.target.id));const a=links.find(a=>a.dataset.c===en.target.id);if(a)a.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})}})},{rootMargin:'-80px 0px -70% 0px'});
+// active section chip: scrolls only the chip row, never the page
+const strip=$('nav'),links=[...strip.querySelectorAll('a')];let cur='';
+function setOn(id){if(id===cur)return;cur=id;let a=null;
+ links.forEach(l=>{const on=l.dataset.c===id;l.classList.toggle('on',on);if(on)a=l});
+ if(a)strip.scrollTo({left:a.offsetLeft-(strip.clientWidth-a.offsetWidth)/2,behavior:still?'auto':'smooth'})}
+const spy=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting)setOn(en.target.id)},{rootMargin:'-80px 0px -70% 0px'});
 document.querySelectorAll('.cat').forEach(s=>spy.observe(s));
 paint();
 
-// snow
-const cv=$('snow'),cx=cv.getContext('2d');let W=0,H=0,fl=[];
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function size(){const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);
- const n=Math.round(Math.min(110,W/9));fl=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2.6,s:.3+Math.random()*.9,p:Math.random()*6.28}));if(still)draw(0)}
-function draw(t){cx.clearRect(0,0,W,H);
- for(const f of fl){if(!still){f.y+=f.s;f.x+=Math.sin(t/1400+f.p)*.35;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}}
-  cx.globalAlpha=.35+f.r/5;cx.fillStyle='#fff';cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fill()}}
-const snowSize=new ResizeObserver(size);snowSize.observe(document.documentElement);
+// snow: header only, paused when the header is off screen or the tab is hidden
+const hero=$('hero'),cv=$('snow'),cx=cv.getContext('2d');
+let W=0,H=0,fl=[],run=false,raf=0,last=0;
+function size(){const r=Math.min(devicePixelRatio||1,2),w=hero.clientWidth,h=hero.clientHeight;if(w===W&&h===H)return;
+ const sx=W?w/W:1,sy=H?h/H:1;W=w;H=h;cv.width=Math.round(W*r);cv.height=Math.round(H*r);cx.setTransform(r,0,0,r,0,0);
+ if(!fl.length){const n=Math.round(Math.min(70,W/12));fl=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2.4,s:.35+Math.random()*.8,p:Math.random()*6.28}))}
+ else fl.forEach(f=>{f.x*=sx;f.y*=sy});
+ if(!run)draw(0,0)}
+function draw(t,dt){cx.clearRect(0,0,W,H);cx.fillStyle='#fff';
+ for(const f of fl){if(dt){f.y+=f.s*dt;f.x+=Math.sin(t/1400+f.p)*.3*dt;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}}
+  cx.globalAlpha=.35+f.r/5;cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fill()}cx.globalAlpha=1}
+function loop(t){const dt=last?Math.min((t-last)/16.67,3):1;last=t;draw(t,dt);if(run)raf=requestAnimationFrame(loop)}
+function start(){if(run||still)return;run=true;last=0;raf=requestAnimationFrame(loop)}
+function stop(){run=false;cancelAnimationFrame(raf)}
+const heroSize=new ResizeObserver(size);heroSize.observe(hero);
+const heroSeen=new IntersectionObserver(es=>{es[0].isIntersecting&&!document.hidden?start():stop()});heroSeen.observe(hero);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else{const r=hero.getBoundingClientRect();if(r.bottom>0)start()}});
 size();
-if(!still){const loop=t=>{draw(t);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 }
 </script>
 </body>
