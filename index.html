@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winter café menu</title>
+<meta name="claude:search" content="A Christmas and winter themed café menu with gently falling snow, twinkling string lights and swinging ornaments on a deep pine-green background. Diners jump between sections, search dishes, filter new items and tap plus to build an order with a running total to show at the counter. Covers pizzas, momos, burgers, sandwiches, munchies, Indo-Chinese starters and meals, cold coffee, milkshakes, floats and waffles. Also a digital menu, QR menu or holiday menu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c2a22;--bg2:#0f3329;--ink:#f3f8f5;--mute:#a9c4b9;--red:#e8434a;--gold:#f4c55a;--line:#ffffff1f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Mountains of Christmas",Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px);position:relative;z-index:1}
+.wrap{max-width:1100px;margin:0 auto}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<style>
+.hero{padding-top:0;padding-bottom:0;overflow:hidden;background:radial-gradient(120% 90% at 70% 0%,#174a3b,var(--bg) 70%)}
+.lights{display:block;width:calc(100% + 10vw);margin-inline:-5vw;height:60px}
+.lights .b{animation:tw 1.6s ease-in-out infinite alternate}
+.lights .b:nth-child(3n){animation-delay:.5s}.lights .b:nth-child(3n+1){animation-delay:1s}
+@keyframes tw{from{opacity:.35}to{opacity:1}}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:20px;align-items:start;padding-top:18px}
+.hero h1{font-size:clamp(48px,9vw,52px)}
+.hero h1 small{display:block;font-family:Nunito,sans-serif;font-weight:800;font-size:15px;color:var(--gold);margin-bottom:10px}
+.hero p{color:var(--mute);margin:12px 0 20px;max-width:32em;font-size:17px}
+.find{display:flex;gap:10px;flex-wrap:wrap}
+.find input{flex:1 1 220px;height:48px;border:1px solid var(--line);border-radius:999px;padding:0 20px;font-size:16px;background:#ffffff14;color:var(--ink)}
+.find input::placeholder{color:var(--mute)}
+.tog{height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:800}
+.tog[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#0c2a22}
+.orn{display:flex;justify-content:space-around;height:230px;margin-top:-18px}
+.orn svg{transform-origin:50% 0;animation:sw 3.2s ease-in-out infinite alternate;overflow:visible}
+.orn svg:nth-child(2){animation-duration:2.6s;animation-delay:-1s}.orn svg:nth-child(3){animation-duration:3.8s;animation-delay:-2s}
+@keyframes sw{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.trees{display:block;width:calc(100% + 10vw);margin:28px -5vw 0;height:70px}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.orn{order:-1;height:120px;margin:-18px 0 -10px}.orn svg{height:110px}}
+</style>
+<header class="band hero">
+  <svg class="lights" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 8 Q75 40 150 8 T300 8 T450 8 T600 8 T750 8 T900 8 T1050 8 T1200 8" fill="none" stroke="#06170f" stroke-width="3"/>
+    <g id="bulbs"></g>
+  </svg>
+  <div class="wrap">
+    <div>
+      <h1><small>Warm food for cold days</small>Winter menu</h1>
+      <p>Pizzas, momos, munchies, hot meals, shakes and waffles. Tap <b>+</b> to build your order, then show it at the counter.</p>
+      <div class="find">
+        <input id="q" type="search" placeholder="Search: paneer, fries, waffle…" aria-label="Search the menu" autocomplete="off">
+        <button class="tog" id="newOnly" aria-pressed="false">New only</button>
+      </div>
+    </div>
+    <div class="orn" aria-hidden="true">
+      <svg viewBox="0 0 80 200" width="70" height="190"><line x1="40" y1="0" x2="40" y2="120" stroke="#cfe0d8" stroke-width="1.5"/><rect x="32" y="116" width="16" height="12" rx="2" fill="#f4c55a"/><circle cx="40" cy="158" r="32" fill="#e8434a"/><path d="M40 126 a32 32 0 0 1 0 64 a26 32 0 0 0 0 -64Z" fill="#b42730"/><ellipse cx="30" cy="146" rx="7" ry="10" fill="#ffffff55"/></svg>
+      <svg viewBox="0 0 80 200" width="60" height="150"><line x1="40" y1="0" x2="40" y2="70" stroke="#cfe0d8" stroke-width="1.5"/><rect x="33" y="66" width="14" height="10" rx="2" fill="#e9eef0"/><circle cx="40" cy="102" r="27" fill="#f4c55a"/><path d="M40 75 a27 27 0 0 1 0 54 a22 27 0 0 0 0 -54Z" fill="#c9952f"/><path d="M14 100 q26 10 52 0" stroke="#e8434a" stroke-width="4" fill="none"/><ellipse cx="31" cy="92" rx="6" ry="8" fill="#ffffff66"/></svg>
+      <svg viewBox="0 0 80 200" width="70" height="200"><line x1="40" y1="0" x2="40" y2="140" stroke="#cfe0d8" stroke-width="1.5"/><path d="M40 136 l7 15 16 2 -12 11 3 16 -14 -8 -14 8 3 -16 -12 -11 16 -2Z" fill="#f3f8f5"/><path d="M40 136 l7 15 16 2 -12 11 3 16 -14 -8Z" fill="#cfe0d8"/></svg>
+    </div>
+  </div>
+  <svg class="trees" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true" id="trees"></svg>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:#0a231ce6;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;padding:10px max(5vw,16px);overflow-x:auto;scrollbar-width:none;max-width:1100px;margin:0 auto}
+nav .scroll::-webkit-scrollbar{display:none}
+nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;color:var(--mute);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+nav a.on{background:var(--red);color:#fff}
+</style>
+<nav aria-label="Menu sections"><div class="scroll" id="nav"></div></nav>
+
+<style>
+.cat:nth-of-type(even){background:#ffffff08}
+.cat header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.cat h2{font-size:clamp(36px,6vw,46px)}
+.cat header p{margin:0;color:var(--mute);font-size:15px}
+.tag{background:var(--red);color:#fff;font-size:13px;font-weight:800;padding:2px 10px;border-radius:999px;align-self:center}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));column-gap:48px}
+.grp{grid-column:1/-1;margin:16px 0 4px;font-weight:800;color:var(--gold);font-size:15px}
+.grp:first-child{margin-top:0}
+.it{padding:12px 0;border-bottom:1px dashed var(--line)}
+.ln{display:flex;align-items:center;gap:10px}
+.ln span{font-weight:800;font-size:17px}
+.ln i{flex:1;border-bottom:2px dotted #ffffff30;transform:translateY(4px);min-width:16px}
+.ln b{color:var(--gold);font-size:17px;white-space:nowrap}
+.it p{margin:2px 0 0;color:var(--mute);font-size:14px;padding-right:56px}
+.nw{display:inline-block;vertical-align:2px;margin-left:6px;background:var(--red);color:#fff;font-size:12px;font-weight:800;padding:0 8px;border-radius:999px}
+.add{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#ffffff10;color:var(--ink);font-size:20px;font-weight:800;line-height:1}
+.add.has{background:var(--red);border-color:var(--red);color:#fff;font-size:16px}
+.none{padding:60px 16px;text-align:center;color:var(--mute);font-size:17px;position:relative;z-index:1}
+</style>
+<main id="menu"></main>
+<div class="none" id="none" hidden>No dishes match that search.</div>
+
+<style>
+footer{text-align:center;color:var(--mute);font-size:15px;padding-bottom:120px}
+footer h2{font-size:42px;color:var(--ink);margin-bottom:6px}
+footer p{margin:4px auto;max-width:40em}
+</style>
+<footer class="band"><div class="wrap">
+  <h2>Merry Christmas</h2>
+  <p>All prices in ₹. Packaged drinks are sold at MRP. Calorie counts are approximate, per serving.</p>
+  <p>Ask at the counter about ingredients if you have any allergies.</p>
+</div></footer>
+
+<style>
+.bar{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9;width:min(520px,calc(100% - 24px));display:flex;align-items:center;gap:12px;background:#f3f8f5;color:#0c2a22;border-radius:999px;padding:8px 8px 8px 22px;box-shadow:0 10px 30px #0008;animation:up .3s ease-out}
+@keyframes up{from{transform:translate(-50%,20px);opacity:0}}
+.bar[hidden]{display:none}
+.bar span{flex:1;font-size:15px;font-weight:600}
+.bar b{font-size:18px}
+.bar button{height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--red);color:#fff;font-weight:800}
+.sheet{position:fixed;inset:0;z-index:10;background:#000a;display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.sheet>div{background:var(--bg2);width:min(520px,100%);max-height:85vh;overflow:auto;border-radius:24px 24px 0 0;padding:22px 20px max(22px,env(safe-area-inset-bottom))}
+.sheet h2{font-size:40px}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff14;color:var(--ink);font-size:22px}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.row span{flex:1;font-weight:600}
+.row em{font-style:normal;color:var(--mute);font-size:14px;display:block;font-weight:400}
+.qt{display:flex;align-items:center;gap:6px}
+.qt button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#ffffff10;color:var(--ink);font-weight:800;font-size:18px}
+.qt b{width:22px;text-align:center}
+.tot{display:flex;justify-content:space-between;font-size:22px;font-weight:800;padding:16px 0 6px}
+.tot span:last-child{color:var(--gold)}
+.sheet p{color:var(--mute);font-size:14px;margin:0 0 14px}
+.clr{height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:600}
+</style>
+<div class="bar" id="bar" hidden><span id="bc"></span><b id="bt"></b><button id="open">View order</button></div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sh"><div>
+  <div class="hd"><h2 id="sh">Your order</h2><button class="x" id="close" aria-label="Close">×</button></div>
+  <div id="rows"></div>
+  <div class="tot"><span>Total</span><span id="st"></span></div>
+  <p>Show this screen at the counter to place your order. Packaged drinks at MRP are not included in the total.</p>
+  <button class="clr" id="clear">Clear order</button>
+</div></div>
+
+<script>
+{
+const D=[
+{id:'pizza',n:'Pizza',note:'8″ regular · extra cheese +₹39',i:[['Margherita pizza',149,'Topped with cheese',290],['Italian pizza',169,'Black olive & mushroom',292],['Veggie pizza',179,'Capsicum, onion, tomato, black olive & mushroom',292],['Cheese & corn pizza',175,'Sweet corn and cheese',256],['Paneer pizza',189,'Paneer, capsicum & onion',315],['Sweet corn pizza',209,'Sweet corn, capsicum, onion and a sprinkle of paneer',297],['Overloaded pizza',229,'Paneer, sweet corn, capsicum, onion, tomato, black olive & mushroom',347],['Extra cheese topping',39,'Add to any pizza']]},
+{id:'momos',n:'Momos',note:'Regular serving',i:[['Kurkure momos',149,'Deep-fried momos'],['Afghani momos',169,'Cheese momos']]},
+{id:'bread',n:'Garlic bread',note:'6 slices',i:[['Garlic bread',99,'6 slices'],['Garlic bread with cheese',129,'6 slices']]},
+{id:'sandwich',n:'Sandwiches',i:[['Vegetable cheese',119,'Onion, capsicum, tomato & cucumber',259],['Paneer cheese',119,'Paneer, capsicum & onion',308],['Tandoori cheese',119,'Cucumber, tomato & onion with tandoori sauces',210],['Makhani veg',119,'Cucumber, tomato & onion with makhani sauces',402]]},
+{id:'burger',n:'Burgers',i:[['Veggie burger',99,'Aloo tikki, tomato, onion & cheese',349],['Potato cheese blast burger',99,'Aloo tikki with cheese shots',359],['Double cheese burger',139,'Aloo patty with extra cheese',456],['Double patty burger',169,'Aloo patties with extra cheese',486]]},
+{id:'munchies',n:'Munchies',note:'We are deep fried',i:[['Mozzarella fingers',209,'Crunchy fingers filled with cheese',412],['Pizza fingers',199,'Crunchy fingers filled with cheese and veggies',382],['Crispy veg sticks',139,'Garden-fresh greens in a crunchy coating',270],['Cheese corn nuggets',189,'Sweet corn and cheese in crispy nuggets',418],['Onion rings',189,'Onion and potato with Indian spices',425],['Cheese corn balls',199,'Signature mix of corn, cheeses & spices',565],['Herbed potato wedges',149,'Sprinkled with herbs, served with mayonnaise',412],'French fries',['Classic salted fries',159,'Served with mayonnaise',411],['Peri peri fries',169,'Served with mayonnaise',411],['Cheesy fries & wedges duo',189,'Fries and wedges with our signature cheese',696]]},
+{id:'soup',n:'Soups',note:'Hot and warming',i:[['Manchow',149,'',136],['Sweet corn',149,'',315],['Cream of tomato',149,'',258]]},
+{id:'starters',n:'Starters',i:[['Crispy corn',199,'Fried corn tossed with spices and cream',483],['Chilli paneer',239,'Paneer with vegetables and spices',683],['Manchurian',219,'Manchurian balls with vegetables and spices',267],['Chilli babycorn',199,'Baby corn with vegetables and spices',285],['Chilli potato',199,'Potato fingers with vegetables and spices',340],['Chilli mushroom',219,'Mushroom with vegetables and spices',686,1],['Crispy paneer',229,'Fried paneer tossed with spices and cream',626,1]]},
+{id:'noodles',n:'Pasta & noodles',i:['Noodles',['Hakka noodles',199,'Tossed with veggies and sauces',366],['Hakka schezwan chilli paneer noodles',239,'Paneer fingers wok-tossed with noodles, veggies and sauces',457],['Chilli garlic noodles',209,'Tossed with veggies and chilli garlic sauce',366,1],'Pasta',['Alfredo pasta',199,'White sauce'],['Tomato cream pasta',209,'Tomato sauce'],['Arrabbiata pasta',219,'Mixed sauce']]},
+{id:'meals',n:'Meal time',note:'Rice & gravies',i:[['Fried rice',199,'Pan-fried rice with vegetables',970],['Schezwan fried rice',229,'Pan-fried rice with vegetables and spicy sauces',1164],['Chilli garlic fried rice',209,'Pan-fried rice with vegetables and spicy sauces',1164,1],['Manchurian in gravy',219,'Manchurian balls with vegetables and spices',267],['Paneer chilli in gravy',239,'Paneer with vegetables and spices',717],['Mushroom chilli gravy',219,'Mushroom with vegetables and spices',686,1]]},
+{id:'combos',n:'Wholesome meals',note:'Complete combos',i:[['Paneer butter garlic melt',299,'Butter garlic paneer with rice or noodles'],['A hot mess',319,'Schezwan fried rice topped with manchurian gravy'],['Manchurian & noodles',289,'Manchurian with noodles']]},
+{id:'drinks',n:'Drinks',i:[['Mineral water','MRP'],['Soft drinks','MRP'],['Energy drink','MRP'],['Masala cola',89],'Iced tea',['Lemon iced tea',159],['Peach iced tea',159],['Passion fruit iced tea',159],['Strawberry iced tea',159],['Blueberry iced tea',159]]},
+{id:'coffee',n:'Cold coffee',i:[['Cold coffee frappe',169],['Cold coffee with ice cream',179],['Tiramisu',189],['Turkish delight',189],['Irish café & hazelnut',189],['Chocolaty frappe',189]]},
+{id:'shakes',n:'Milkshakes',i:['Classic',['Blueberry & lavender',169],['Strawberry bubblegum',169],['Butterscotch',169],['KitKat',189],['Chocolaty excess',209],'Cupcake shakes',['Hazelnut cupcake',189],['Chocolate cupcake',189],['Vanilla cupcake',189],['Oreo cupcake',189],'Fruit shakes',['Mango',199],['Strawberry',199],['Blueberry',199],['Raspberry',199],['Pineapple',199]]},
+{id:'floats',n:'Ice cream floats',i:[['Coke float',99],['Diet Coke float',99],['Thums Up float',99],['Maaza float',99],['Sprite float',99]]},
+{id:'waffles',n:'Waffles',note:'Fresh off the iron',isNew:1,i:[['Vanilla base',129],['Dark chocolate',149],['Milk chocolate',149],['White chocolate',159],['Chocolaty caramel',169],['Hazelnut',159],['Coffee caramel indulgence',179],['Café coffee delight',159],['Lotus Biscoff',189]]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.getElementById(s);
+
+// lights + trees
+const cols=['#e8434a','#f4c55a','#4fd1a5','#f3f8f5'];let bl='';
+for(let k=0;k<24;k++){const x=25+k*50,y=8+32*Math.sin(Math.PI*((x%150)/150));bl+=`<g class="b"><rect x="${x-3}" y="${y-2}" width="6" height="6" fill="#06170f"/><ellipse cx="${x}" cy="${y+12}" rx="6" ry="9" fill="${cols[k%4]}"/></g>`}
+$('bulbs').innerHTML=bl;
+let tr='';for(let k=0;k<26;k++){const x=k*48+(k%3)*9,h=38+(k*37%30),w=h*.55;tr+=`<path d="M${x} 70 L${x+w/2} ${70-h} L${x+w} 70Z" fill="${k%2?'#0a2219':'#113a2d'}"/><path d="M${x+w*.36} ${70-h*.72} L${x+w/2} ${70-h} L${x+w*.64} ${70-h*.72}Z" fill="#e9f1ee"/>`}
+$('trees').innerHTML=tr;
+
+const all={};
+D.forEach(c=>c.i.forEach((x,j)=>{if(typeof x==='string')return;const id=c.id+'-'+j;all[id]={n:x[0],p:x[1],d:x[2]||'',k:x[3],nw:!!(x[4]||c.isNew),c};x.id=id}));
+$('nav').innerHTML=D.map(c=>`<a href="#${c.id}" data-c="${c.id}">${esc(c.n)}</a>`).join('');
+$('menu').innerHTML=D.map(c=>`<section class="cat band" id="${c.id}"><div class="wrap"><header><h2>${esc(c.n)}</h2>${c.isNew?'<span class="tag">New</span>':''}${c.note?`<p>${esc(c.note)}</p>`:''}</header><ul>${c.i.map(x=>{
+ if(typeof x==='string')return `<li class="grp">${esc(x)}</li>`;
+ const it=all[x.id],num=typeof it.p==='number',sub=[it.d,it.k?it.k+' kcal':''].filter(Boolean).join(' · ');
+ return `<li class="it" data-id="${x.id}" data-k="${esc((it.n+' '+it.d+' '+c.n).toLowerCase())}"><div class="ln"><span>${esc(it.n)}${(it.nw&&!c.isNew)?'<em class="nw">New</em>':''}</span><i></i><b>${num?'₹'+it.p:'MRP'}</b>${num?`<button class="add" data-id="${x.id}" aria-label="Add ${esc(it.n)}">+</button>`:''}</div>${sub?`<p>${esc(sub)}</p>`:''}</li>`}).join('')}</ul></div></section>`).join('');
+
+let order={};
+try{order=JSON.parse(localStorage.getItem('menu-order-v1')||'{}')||{}}catch(e){order={}}
+for(const k in order)if(!all[k]||!(order[k]>0))delete order[k];
+const save=()=>{try{localStorage.setItem('menu-order-v1',JSON.stringify(order))}catch(e){}};
+const total=()=>Object.entries(order).reduce((s,[k,q])=>s+all[k].p*q,0);
+const qty=()=>Object.values(order).reduce((s,q)=>s+q,0);
+function paint(){
+ document.querySelectorAll('.add').forEach(b=>{const q=order[b.dataset.id]||0;b.classList.toggle('has',q>0);b.textContent=q>0?q:'+';b.setAttribute('aria-label',(q>0?q+' in order. Add another ':'Add ')+all[b.dataset.id].n)});
+ const n=qty();$('bar').hidden=n===0;$('bc').textContent=n+(n===1?' item':' items');$('bt').textContent='₹'+total();
+ $('rows').innerHTML=Object.entries(order).map(([k,q])=>`<div class="row"><span>${esc(all[k].n)}<em>${esc(all[k].c.n)} · ₹${all[k].p} each</em></span><div class="qt"><button data-m="${k}" aria-label="Remove one ${esc(all[k].n)}">−</button><b>${q}</b><button data-a="${k}" aria-label="Add one ${esc(all[k].n)}">+</button></div></div>`).join('');
+ $('st').textContent='₹'+total();
+ if(n===0)$('sheet').hidden=true;
+ save();
+}
+const add=k=>{order[k]=(order[k]||0)+1;paint()};
+const sub=k=>{order[k]=(order[k]||0)-1;if(order[k]<=0)delete order[k];paint()};
+$('menu').addEventListener('click',e=>{const b=e.target.closest('.add');if(b)add(b.dataset.id)});
+$('rows').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.dataset.a?add(b.dataset.a):sub(b.dataset.m)});
+$('open').addEventListener('click',()=>{$('sheet').hidden=false;$('close').focus()});
+$('close').addEventListener('click',()=>{$('sheet').hidden=true;$('open').focus()});
+$('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))$('sheet').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('sheet').hidden=true});
+$('clear').addEventListener('click',()=>{order={};paint()});
+
+let newOnly=false;
+function filter(){
+ const q=$('q').value.trim().toLowerCase();let shown=0;
+ document.querySelectorAll('.cat').forEach(s=>{let any=0;
+  s.querySelectorAll('.it').forEach(a=>{const ok=(!q||a.dataset.k.includes(q))&&(!newOnly||all[a.dataset.id].nw);a.hidden=!ok;if(ok)any++});
+  s.querySelectorAll('.grp').forEach(g=>{g.hidden=!!(q||newOnly)});
+  s.hidden=!any;shown+=any;
+  const l=document.querySelector(`nav a[data-c="${s.id}"]`);if(l)l.hidden=!any});
+ $('none').hidden=shown>0;
+}
+$('q').addEventListener('input',filter);
+$('newOnly').addEventListener('click',e=>{newOnly=!newOnly;e.currentTarget.setAttribute('aria-pressed',newOnly);filter()});
+
+const links=[...document.querySelectorAll('nav a')];
+const spy=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.dataset.c===en.target.id));const a=links.find(a=>a.dataset.c===en.target.id);if(a)a.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})}})},{rootMargin:'-80px 0px -70% 0px'});
+document.querySelectorAll('.cat').forEach(s=>spy.observe(s));
+paint();
+
+// snow
+const cv=$('snow'),cx=cv.getContext('2d');let W=0,H=0,fl=[];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function size(){const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);
+ const n=Math.round(Math.min(110,W/9));fl=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2.6,s:.3+Math.random()*.9,p:Math.random()*6.28}));if(still)draw(0)}
+function draw(t){cx.clearRect(0,0,W,H);
+ for(const f of fl){if(!still){f.y+=f.s;f.x+=Math.sin(t/1400+f.p)*.35;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}}
+  cx.globalAlpha=.35+f.r/5;cx.fillStyle='#fff';cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fill()}}
+const snowSize=new ResizeObserver(size);snowSize.observe(document.documentElement);
+size();
+if(!still){const loop=t=>{draw(t);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+}
+</script>
+</body>
+</html>
