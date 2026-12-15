@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Winter café menu</title>
-<meta name="claude:search" content="A Christmas and winter themed café menu with gently falling snow, twinkling string lights and swinging ornaments on a deep pine-green background. Diners jump between sections, search dishes, filter new items and tap plus to build an order with a running total to show at the counter. Covers pizzas, momos, burgers, sandwiches, munchies, Indo-Chinese starters and meals, cold coffee, milkshakes, floats and waffles. Also a digital menu, QR menu or holiday menu.">
-<meta name="theme-color" content="#0c2a22">
+<meta name="claude:search" content="An elegant winter-themed café menu opening on an illustrated snowy landscape with pine trees, mountains, a glowing cabin and gently falling snow, in frost white, ice blue, deep pine and holly red. Search and section buttons stay pinned at the top; diners filter new items and tap plus to build an order with a running total to show at the counter. Covers pizzas, momos, burgers, sandwiches, munchies, Indo-Chinese dishes, cold coffee, shakes, floats and waffles. Also a digital menu, QR menu or holiday menu.">
+<meta name="theme-color" content="#f3f7fa">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0c2a22;--bg2:#0f3129;--ink:#f3f8f5;--mute:#a9c4b9;--red:#e8434a;--gold:#f4c55a;--line:#ffffff1f}
+:root{color-scheme:light;--bg:#f3f7fa;--bg2:#e8eff4;--card:#fff;--ink:#102a33;--mute:#5a727c;--berry:#b3243a;--pine:#1f4b4a;--line:#d4e0e8}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:76px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-h1,h2{font-family:"Mountains of Christmas",Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+html{scroll-padding-top:122px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.05;margin:0}
 button{font:inherit;cursor:pointer;touch-action:manipulation}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+.g{padding-inline:max(5vw,16px)}
 .wrap{max-width:1100px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -25,119 +25,133 @@ button{font:inherit;cursor:pointer;touch-action:manipulation}
 <body>
 
 <style>
-.hero{position:relative;padding-top:0;padding-bottom:0;overflow:hidden;background:radial-gradient(120% 90% at 70% 0%,#174a3b,var(--bg) 70%);isolation:isolate}
-#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-.hero>*:not(canvas){position:relative;z-index:1}
-.lights{height:56px;margin-inline:calc(-1 * max(5vw,16px))}
-.lights svg{position:absolute;inset:0;width:100%;height:100%}
-.bulb{position:absolute;width:11px;height:17px;margin-left:-5.5px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;will-change:opacity;animation:tw 1.8s ease-in-out infinite alternate}
-.bulb::before{content:"";position:absolute;left:2px;top:-5px;width:7px;height:6px;background:#06170f;border-radius:2px}
-@keyframes tw{from{opacity:.35}to{opacity:1}}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:20px;align-items:start;padding-top:14px}
-.hero h1{font-size:clamp(48px,9vw,52px)}
-.hero h1 small{display:block;font-family:Nunito,sans-serif;font-weight:800;font-size:15px;color:var(--gold);margin-bottom:10px}
-.hero p{color:var(--mute);margin:12px 0 20px;max-width:32em;font-size:17px}
-.find{display:flex;gap:10px;flex-wrap:wrap}
-.find input{flex:1 1 220px;height:48px;border:1px solid var(--line);border-radius:999px;padding:0 20px;font-size:16px;background:#ffffff14;color:var(--ink);-webkit-appearance:none;appearance:none}
-.find input::placeholder{color:var(--mute)}
-.tog{height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:800}
-.tog[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#0c2a22}
-.orn{display:flex;justify-content:space-around;height:220px;margin-top:-14px}
-.o{transform-origin:50% 0;will-change:transform;animation:sw 3.2s ease-in-out infinite alternate}
-.o:nth-child(2){animation-duration:2.6s;animation-delay:-1s}.o:nth-child(3){animation-duration:3.8s;animation-delay:-2s}
-.o svg{display:block}
-@keyframes sw{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
-.trees{display:block;width:calc(100% + 2 * max(5vw,16px));margin:28px calc(-1 * max(5vw,16px)) 0;height:70px}
-@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.orn{order:-1;height:110px;margin:-14px 0 -6px}.o svg{height:105px;width:auto}}
+.hero{position:relative;height:clamp(360px,46vw,480px);overflow:hidden;isolation:isolate}
+.hero svg.scene,#snow{position:absolute;inset:0;width:100%;height:100%}
+#snow{pointer-events:none}
+.hero .t{position:absolute;top:clamp(24px,5vw,56px);left:0;right:0;z-index:2;animation:in .8s ease-out both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.hero small{display:block;font-weight:700;font-size:14px;color:var(--pine);margin-bottom:6px}
+.hero h1{font-size:clamp(46px,7vw,52px);font-style:normal}
+.hero p{margin:10px 0 0;max-width:24em;color:#2e4a54;font-size:16px}
 </style>
-<header class="band hero" id="hero">
+<header class="hero" id="hero">
+  <svg class="scene" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b6d1e1"/><stop offset="1" stop-color="#eaf2f7"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#ffd47a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd47a" stop-opacity="0"/></radialGradient>
+      <symbol id="pine" viewBox="0 0 100 160">
+        <rect x="44" y="140" width="12" height="20" fill="#4a2a22"/>
+        <path d="M50 66 L96 145 L4 145Z" fill="#1f4b4a"/><path d="M50 66 L96 145 L50 145Z" fill="#173b3b"/>
+        <path d="M50 28 L88 98 L12 98Z" fill="#1f4b4a"/><path d="M50 28 L88 98 L50 98Z" fill="#173b3b"/>
+        <path d="M50 0 L80 52 L20 52Z" fill="#1f4b4a"/><path d="M50 0 L80 52 L50 52Z" fill="#173b3b"/>
+        <g fill="#fff"><path d="M50 0 L61 19 L39 19Z"/><path d="M20 52 Q35 44 50 50 Q65 44 80 52 L75 46 Q63 40 50 45 Q37 40 25 46Z"/><path d="M12 98 Q30 89 50 96 Q70 89 88 98 L83 91 Q68 84 50 90 Q32 84 17 91Z"/><path d="M4 145 Q27 135 50 143 Q73 135 96 145 L90 138 Q72 130 50 137 Q28 130 10 138Z"/></g>
+      </symbol>
+    </defs>
+    <rect width="1200" height="460" fill="url(#sky)"/>
+    <circle cx="980" cy="108" r="84" fill="#fff" opacity=".18"/><circle cx="980" cy="108" r="44" fill="#fff" opacity=".8"/>
+    <path d="M0 300 L120 228 L210 268 L330 188 L450 258 L560 204 L690 268 L800 214 L930 250 L1040 198 L1200 258 L1200 460 L0 460Z" fill="#cbdce7"/>
+    <path d="M0 340 L160 252 L260 300 L400 228 L520 310 L640 262 L760 322 L900 248 L1040 320 L1200 278 L1200 460 L0 460Z" fill="#a9c3d2"/>
+    <g fill="#fff"><path d="M160 252 L134 267 L148 266 L159 276 L171 265 L187 268Z"/><path d="M400 228 L370 245 L386 244 L399 256 L412 243 L430 246Z"/><path d="M900 248 L872 264 L887 263 L899 274 L911 262 L928 265Z"/></g>
+    <g opacity=".42"><use href="#pine" x="300" y="290" width="28" height="45"/><use href="#pine" x="330" y="296" width="24" height="38"/><use href="#pine" x="470" y="300" width="26" height="42"/><use href="#pine" x="500" y="292" width="30" height="48"/><use href="#pine" x="820" y="298" width="26" height="42"/><use href="#pine" x="1000" y="300" width="28" height="45"/><use href="#pine" x="1030" y="306" width="22" height="35"/></g>
+    <path d="M0 362 Q300 318 600 350 T1200 338 L1200 460 L0 460Z" fill="#e2ecf2"/>
+    <circle cx="690" cy="335" r="70" fill="url(#glow)"/>
+    <rect x="762" y="254" width="15" height="34" fill="#5a3326"/><rect x="758" y="250" width="23" height="8" rx="4" fill="#fff"/>
+    <rect x="660" y="300" width="132" height="74" fill="#7d4630"/><rect x="762" y="300" width="30" height="74" fill="#673724"/>
+    <path d="M645 306 L726 250 L807 306Z" fill="#4a2a22"/>
+    <path d="M638 308 L726 243 L814 308 Q795 300 774 311 Q750 300 726 310 Q702 299 680 311 Q660 301 638 308Z" fill="#fff"/>
+    <rect x="674" y="322" width="32" height="27" rx="2" fill="#ffd47a"/><path d="M690 322 V349 M674 335 H706" stroke="#7d4630" stroke-width="3"/>
+    <rect x="724" y="330" width="25" height="44" rx="2" fill="#4a2a22"/>
+    <circle cx="736.5" cy="344" r="7" fill="none" stroke="#2f6b52" stroke-width="3.5"/><circle cx="736.5" cy="351" r="2.4" fill="#b3243a"/>
+    <use href="#pine" x="40" y="214" width="100" height="160"/><use href="#pine" x="150" y="236" width="82" height="131"/><use href="#pine" x="230" y="262" width="60" height="96"/>
+    <use href="#pine" x="575" y="262" width="70" height="112"/><use href="#pine" x="845" y="212" width="102" height="163"/><use href="#pine" x="945" y="184" width="124" height="198"/><use href="#pine" x="1070" y="246" width="74" height="118"/>
+    <path d="M0 404 Q350 368 700 396 T1200 386 L1200 460 L0 460Z" fill="#f3f7fa"/>
+  </svg>
   <canvas id="snow" aria-hidden="true"></canvas>
-  <div class="lights" id="lights" aria-hidden="true"></div>
-  <div class="wrap">
-    <div>
-      <h1><small>Warm food for cold days</small>Winter menu</h1>
-      <p>Pizzas, momos, munchies, hot meals, shakes and waffles. Tap <b>+</b> to build your order, then show it at the counter.</p>
-      <div class="find">
-        <input id="q" type="search" placeholder="Search: paneer, fries, waffle…" aria-label="Search the menu" autocomplete="off">
-        <button class="tog" id="newOnly" aria-pressed="false">New only</button>
-      </div>
-    </div>
-    <div class="orn" aria-hidden="true">
-      <div class="o"><svg viewBox="0 0 80 200" width="70" height="190"><line x1="40" y1="0" x2="40" y2="120" stroke="#cfe0d8" stroke-width="1.5"/><rect x="32" y="116" width="16" height="12" rx="2" fill="#f4c55a"/><circle cx="40" cy="158" r="32" fill="#e8434a"/><path d="M40 126 a32 32 0 0 1 0 64 a26 32 0 0 0 0 -64Z" fill="#b42730"/><ellipse cx="30" cy="146" rx="7" ry="10" fill="#ffffff55"/></svg></div>
-      <div class="o"><svg viewBox="0 0 80 200" width="60" height="150"><line x1="40" y1="0" x2="40" y2="70" stroke="#cfe0d8" stroke-width="1.5"/><rect x="33" y="66" width="14" height="10" rx="2" fill="#e9eef0"/><circle cx="40" cy="102" r="27" fill="#f4c55a"/><path d="M40 75 a27 27 0 0 1 0 54 a22 27 0 0 0 0 -54Z" fill="#c9952f"/><path d="M14 100 q26 10 52 0" stroke="#e8434a" stroke-width="4" fill="none"/><ellipse cx="31" cy="92" rx="6" ry="8" fill="#ffffff66"/></svg></div>
-      <div class="o"><svg viewBox="0 0 80 200" width="70" height="200"><line x1="40" y1="0" x2="40" y2="140" stroke="#cfe0d8" stroke-width="1.5"/><path d="M40 136 l7 15 16 2 -12 11 3 16 -14 -8 -14 8 3 -16 -12 -11 16 -2Z" fill="#f3f8f5"/><path d="M40 136 l7 15 16 2 -12 11 3 16 -14 -8Z" fill="#cfe0d8"/></svg></div>
-    </div>
-  </div>
-  <svg class="trees" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true" id="trees"></svg>
+  <div class="t g"><div class="wrap">
+    <small>Café menu · 2026</small>
+    <h1>Winter menu</h1>
+    <p>Tap <b>+</b> to build your order, then show it at the counter.</p>
+  </div></div>
 </header>
 
 <style>
-nav{position:sticky;top:0;z-index:5;background:#0a231c;border-bottom:1px solid var(--line)}
-nav .scroll{position:relative;display:flex;gap:6px;padding:10px max(5vw,16px);overflow-x:auto;scrollbar-width:none;max-width:1100px;margin:0 auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
-nav .scroll::-webkit-scrollbar{display:none}
-nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;color:var(--mute);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;transition:background-color .2s,color .2s}
-nav a.on{background:var(--red);color:#fff}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top{display:flex;gap:8px;padding-top:10px;max-width:1100px;margin:0 auto}
+#q{flex:1;height:44px;border:1px solid var(--line);border-radius:999px;padding:0 16px 0 42px;font-size:16px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%235a727c' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E") no-repeat 16px 50%;color:var(--ink);-webkit-appearance:none;appearance:none}
+#q::placeholder{color:var(--mute)}
+.tog{flex:none;height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:700;font-size:15px}
+.tog[aria-pressed=true]{background:var(--berry);border-color:var(--berry);color:#fff}
+.scroll{display:flex;gap:4px;padding:8px max(5vw,16px) 10px;overflow-x:auto;scrollbar-width:none;max-width:calc(1100px + 2 * max(5vw,16px));margin:0 auto;overscroll-behavior-x:contain}
+.scroll::-webkit-scrollbar{display:none}
+.scroll a{flex:none;display:flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;color:var(--mute);text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap;transition:background-color .2s,color .2s}
+.scroll a.on{background:var(--ink);color:#fff}
 </style>
-<nav aria-label="Menu sections"><div class="scroll" id="nav"></div></nav>
+<nav aria-label="Search and menu sections">
+  <div class="top g"><input id="q" type="search" placeholder="Search dishes and drinks" aria-label="Search the menu" autocomplete="off" enterkeyhint="search"><button class="tog" id="newOnly" aria-pressed="false">New</button></div>
+  <div class="scroll" id="nav"></div>
+</nav>
 
 <style>
+.cat{padding-block:clamp(30px,4vw,52px)}
 .cat:nth-of-type(even){background:var(--bg2)}
-.cat header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.cat h2{font-size:clamp(36px,6vw,46px)}
-.cat header p{margin:0;color:var(--mute);font-size:15px}
-.tag{background:var(--red);color:#fff;font-size:13px;font-weight:800;padding:2px 10px;border-radius:999px;align-self:center}
-ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));column-gap:48px}
-.grp{grid-column:1/-1;margin:16px 0 4px;font-weight:800;color:var(--gold);font-size:15px}
-.grp:first-child{margin-top:0}
-.it{padding:12px 0;border-bottom:1px dashed var(--line)}
+.cat header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.fl{width:20px;height:20px;color:var(--berry);flex:none}
+.cat h2{font-size:clamp(36px,5.5vw,46px)}
+.cat header p{margin:0;color:var(--mute);font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:20px}
+.cat header .n{margin-left:auto;font-size:14px;color:var(--mute)}
+.tag{background:var(--berry);color:#fff;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));column-gap:56px}
+.grp{grid-column:1/-1;margin:18px 0 2px;font-weight:700;color:var(--pine);font-size:14px}
+.grp:first-child{margin-top:4px}
+.it{padding:13px 0;border-bottom:1px solid var(--line)}
 .ln{display:flex;align-items:center;gap:10px}
-.ln span{font-weight:800;font-size:17px}
-.ln i{flex:1;border-bottom:2px dotted #ffffff30;transform:translateY(4px);min-width:16px}
-.ln b{color:var(--gold);font-size:17px;white-space:nowrap}
-.it p{margin:2px 0 0;color:var(--mute);font-size:14px;padding-right:56px}
-.nw{display:inline-block;vertical-align:2px;margin-left:6px;background:var(--red);color:#fff;font-size:12px;font-weight:800;font-style:normal;padding:0 8px;border-radius:999px}
-.add{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#ffffff10;color:var(--ink);font-size:20px;font-weight:800;line-height:1;transition:transform .12s}
+.ln span{font-weight:700;font-size:16.5px}
+.ln i{flex:1;border-bottom:1.5px dotted #a9bcc6;transform:translateY(5px);min-width:14px}
+.ln b{font-family:"Cormorant Garamond",Georgia,serif;font-size:23px;font-weight:700;color:var(--berry);white-space:nowrap;line-height:1}
+.it p{margin:2px 0 0;color:var(--mute);font-size:14px;padding-right:54px}
+.nw{display:inline-block;vertical-align:2px;margin-left:7px;color:var(--berry);border:1px solid var(--berry);font-size:11.5px;font-weight:700;font-style:normal;padding:0 7px;border-radius:999px}
+.add{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--pine);background:transparent;color:var(--pine);font-size:20px;font-weight:500;line-height:1;transition:transform .12s,background-color .15s}
 .add:active{transform:scale(.9)}
-.add.has{background:var(--red);border-color:var(--red);color:#fff;font-size:16px}
-.none{padding:60px 16px;text-align:center;color:var(--mute);font-size:17px}
+.add.has{background:var(--pine);color:#fff;font-size:15px;font-weight:700}
+.none{padding:64px 16px;text-align:center;color:var(--mute);font-size:17px}
 </style>
 <main id="menu"></main>
-<div class="none" id="none" hidden>No dishes match that search.</div>
+<div class="none" id="none" hidden>Nothing matches that search. Try “paneer”, “fries” or “waffle”.</div>
 
 <style>
-footer{text-align:center;color:var(--mute);font-size:15px;padding-bottom:120px}
-footer h2{font-size:42px;color:var(--ink);margin-bottom:6px}
+footer{background:var(--pine);color:#cfe0dd;text-align:center;font-size:15px;padding-block:48px 130px}
+footer h2{color:#fff;font-size:44px;margin-bottom:8px}
 footer p{margin:4px auto;max-width:40em}
 </style>
-<footer class="band"><div class="wrap">
-  <h2>Merry Christmas</h2>
+<footer class="g"><div class="wrap">
+  <h2>Happy holidays</h2>
   <p>All prices in ₹. Packaged drinks are sold at MRP. Calorie counts are approximate, per serving.</p>
   <p>Ask at the counter about ingredients if you have any allergies.</p>
 </div></footer>
 
 <style>
-.bar{position:fixed;left:12px;right:12px;bottom:max(14px,env(safe-area-inset-bottom));z-index:9;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:12px;background:#f3f8f5;color:#0c2a22;border-radius:999px;padding:8px 8px 8px 22px;box-shadow:0 10px 30px #0008;animation:up .25s ease-out}
+.bar{position:fixed;left:12px;right:12px;bottom:max(14px,env(safe-area-inset-bottom));z-index:9;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border-radius:999px;padding:7px 7px 7px 22px;box-shadow:0 12px 30px #102a3359;animation:up .25s ease-out}
 @keyframes up{from{transform:translateY(20px);opacity:0}}
 .bar[hidden]{display:none}
-.bar span{flex:1;font-size:15px;font-weight:600}
-.bar b{font-size:18px}
-.bar button{height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--red);color:#fff;font-weight:800}
-.sheet{position:fixed;inset:0;z-index:10;background:#000a;display:flex;align-items:flex-end;justify-content:center}
+.bar span{flex:1;font-size:15px}
+.bar b{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px}
+.bar button{height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--berry);color:#fff;font-weight:700}
+.sheet{position:fixed;inset:0;z-index:10;background:#102a3373;display:flex;align-items:flex-end;justify-content:center}
 .sheet[hidden]{display:none}
-.sheet>div{background:var(--bg2);width:min(520px,100%);max-height:85vh;overflow:auto;overscroll-behavior:contain;border-radius:24px 24px 0 0;padding:22px 20px max(22px,env(safe-area-inset-bottom));animation:up .25s ease-out}
+.sheet>div{background:var(--bg);width:min(520px,100%);max-height:85vh;overflow:auto;overscroll-behavior:contain;border-radius:24px 24px 0 0;padding:22px 20px max(22px,env(safe-area-inset-bottom));animation:up .25s ease-out}
 .sheet h2{font-size:40px}
-.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.x{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff14;color:var(--ink);font-size:22px}
-.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
-.row span{flex:1;font-weight:600}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:var(--bg2);color:var(--ink);font-size:22px}
+.row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.row span{flex:1;font-weight:700}
 .row em{font-style:normal;color:var(--mute);font-size:14px;display:block;font-weight:400}
 .qt{display:flex;align-items:center;gap:6px}
-.qt button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#ffffff10;color:var(--ink);font-weight:800;font-size:18px}
+.qt button{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--pine);background:transparent;color:var(--pine);font-weight:700;font-size:18px}
 .qt b{width:22px;text-align:center}
-.tot{display:flex;justify-content:space-between;font-size:22px;font-weight:800;padding:16px 0 6px}
-.tot span:last-child{color:var(--gold)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;font-size:20px;font-weight:700;padding:16px 0 6px}
+.tot span:last-child{font-family:"Cormorant Garamond",Georgia,serif;font-size:32px;color:var(--berry)}
 .sheet p{color:var(--mute);font-size:14px;margin:0 0 14px}
-.clr{height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:600}
+.clr{height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:500}
 </style>
 <div class="bar" id="bar" hidden><span id="bc"></span><b id="bt"></b><button id="open">View order</button></div>
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sh"><div>
@@ -151,9 +165,9 @@ footer p{margin:4px auto;max-width:40em}
 <script>
 {
 const D=[
-{id:'pizza',n:'Pizza',note:'8″ regular · extra cheese +₹39',i:[['Margherita pizza',149,'Topped with cheese',290],['Italian pizza',169,'Black olive & mushroom',292],['Veggie pizza',179,'Capsicum, onion, tomato, black olive & mushroom',292],['Cheese & corn pizza',175,'Sweet corn and cheese',256],['Paneer pizza',189,'Paneer, capsicum & onion',315],['Sweet corn pizza',209,'Sweet corn, capsicum, onion and a sprinkle of paneer',297],['Overloaded pizza',229,'Paneer, sweet corn, capsicum, onion, tomato, black olive & mushroom',347],['Extra cheese topping',39,'Add to any pizza']]},
+{id:'pizza',n:'Pizza',note:'8″ regular · extra cheese ₹39',i:[['Margherita pizza',149,'Topped with cheese',290],['Italian pizza',169,'Black olive & mushroom',292],['Veggie pizza',179,'Capsicum, onion, tomato, black olive & mushroom',292],['Cheese & corn pizza',175,'Sweet corn and cheese',256],['Paneer pizza',189,'Paneer, capsicum & onion',315],['Sweet corn pizza',209,'Sweet corn, capsicum, onion and a sprinkle of paneer',297],['Overloaded pizza',229,'Paneer, sweet corn, capsicum, onion, tomato, black olive & mushroom',347],['Extra cheese topping',39,'Add to any pizza']]},
 {id:'momos',n:'Momos',note:'Regular serving',i:[['Kurkure momos',149,'Deep-fried momos'],['Afghani momos',169,'Cheese momos']]},
-{id:'bread',n:'Garlic bread',note:'6 slices',i:[['Garlic bread',99,'6 slices'],['Garlic bread with cheese',129,'6 slices']]},
+{id:'bread',n:'Garlic bread',note:'Six slices',i:[['Garlic bread',99,'6 slices'],['Garlic bread with cheese',129,'6 slices']]},
 {id:'sandwich',n:'Sandwiches',i:[['Vegetable cheese',119,'Onion, capsicum, tomato & cucumber',259],['Paneer cheese',119,'Paneer, capsicum & onion',308],['Tandoori cheese',119,'Cucumber, tomato & onion with tandoori sauces',210],['Makhani veg',119,'Cucumber, tomato & onion with makhani sauces',402]]},
 {id:'burger',n:'Burgers',i:[['Veggie burger',99,'Aloo tikki, tomato, onion & cheese',349],['Potato cheese blast burger',99,'Aloo tikki with cheese shots',359],['Double cheese burger',139,'Aloo patty with extra cheese',456],['Double patty burger',169,'Aloo patties with extra cheese',486]]},
 {id:'munchies',n:'Munchies',note:'We are deep fried',i:[['Mozzarella fingers',209,'Crunchy fingers filled with cheese',412],['Pizza fingers',199,'Crunchy fingers filled with cheese and veggies',382],['Crispy veg sticks',139,'Garden-fresh greens in a crunchy coating',270],['Cheese corn nuggets',189,'Sweet corn and cheese in crispy nuggets',418],['Onion rings',189,'Onion and potato with Indian spices',425],['Cheese corn balls',199,'Signature mix of corn, cheeses & spices',565],['Herbed potato wedges',149,'Sprinkled with herbs, served with mayonnaise',412],'French fries',['Classic salted fries',159,'Served with mayonnaise',411],['Peri peri fries',169,'Served with mayonnaise',411],['Cheesy fries & wedges duo',189,'Fries and wedges with our signature cheese',696]]},
@@ -171,22 +185,13 @@ const D=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=s=>document.getElementById(s);
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-// string lights: one curve drives both the wire and the bulbs
-const wy=x=>6+26*Math.abs(Math.sin(Math.PI*x/150));
-let pts=[];for(let x=0;x<=1200;x+=10)pts.push(x+','+wy(x).toFixed(1));
-const cols=['#e8434a','#f4c55a','#4fd1a5','#f3f8f5'];
-let bh='';for(let k=0;k<24;k++){const x=25+k*50,c=cols[k%4];bh+=`<span class="bulb" style="left:${(x/12).toFixed(3)}%;top:${(wy(x)+5).toFixed(1)}px;background:${c};box-shadow:0 0 10px ${c};animation-delay:${-(k%3)*.6}s"></span>`}
-$('lights').innerHTML=`<svg viewBox="0 0 1200 56" preserveAspectRatio="none"><polyline points="${pts.join(' ')}" fill="none" stroke="#06170f" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>`+bh;
-
-let tr='';for(let k=0;k<26;k++){const x=k*48+(k%3)*9,h=38+(k*37%30),w=h*.55;tr+=`<path d="M${x} 70 L${x+w/2} ${70-h} L${x+w} 70Z" fill="${k%2?'#0a2219':'#113a2d'}"/><path d="M${x+w*.36} ${70-h*.72} L${x+w/2} ${70-h} L${x+w*.64} ${70-h*.72}Z" fill="#e9f1ee"/>`}
-$('trees').innerHTML=tr;
+const flake='<svg class="fl" viewBox="-10 -10 20 20" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M0-9V9M-7.8-4.5 7.8 4.5M-7.8 4.5 7.8-4.5"/><path d="M-2.5-7 0-4.6 2.5-7M-2.5 7 0 4.6 2.5 7"/></g></svg>';
 
 // menu
 const all={};
-D.forEach(c=>c.i.forEach((x,j)=>{if(typeof x==='string')return;const id=c.id+'-'+j;all[id]={n:x[0],p:x[1],d:x[2]||'',k:x[3],nw:!!(x[4]||c.isNew),c};x.id=id}));
+D.forEach(c=>{c.cnt=0;c.i.forEach((x,j)=>{if(typeof x==='string')return;const id=c.id+'-'+j;all[id]={n:x[0],p:x[1],d:x[2]||'',k:x[3],nw:!!(x[4]||c.isNew),c};x.id=id;c.cnt++})});
 $('nav').innerHTML=D.map(c=>`<a href="#${c.id}" data-c="${c.id}">${esc(c.n)}</a>`).join('');
-$('menu').innerHTML=D.map(c=>`<section class="cat band" id="${c.id}"><div class="wrap"><header><h2>${esc(c.n)}</h2>${c.isNew?'<span class="tag">New</span>':''}${c.note?`<p>${esc(c.note)}</p>`:''}</header><ul>${c.i.map(x=>{
+$('menu').innerHTML=D.map(c=>`<section class="cat g" id="${c.id}"><div class="wrap"><header>${flake}<h2>${esc(c.n)}</h2>${c.isNew?'<span class="tag">New</span>':''}${c.note?`<p>${esc(c.note)}</p>`:''}<span class="n">${c.cnt} items</span></header><ul>${c.i.map(x=>{
  if(typeof x==='string')return `<li class="grp">${esc(x)}</li>`;
  const it=all[x.id],num=typeof it.p==='number',sub=[it.d,it.k?it.k+' kcal':''].filter(Boolean).join(' · ');
  return `<li class="it" data-id="${x.id}" data-k="${esc((it.n+' '+it.d+' '+c.n).toLowerCase())}"><div class="ln"><span>${esc(it.n)}${(it.nw&&!c.isNew)?'<em class="nw">New</em>':''}</span><i></i><b>${num?'₹'+it.p:'MRP'}</b>${num?`<button class="add" data-id="${x.id}" aria-label="Add ${esc(it.n)}">+</button>`:''}</div>${sub?`<p>${esc(sub)}</p>`:''}</li>`}).join('')}</ul></div></section>`).join('');
@@ -200,28 +205,28 @@ const save=()=>{try{localStorage.setItem('menu-order-v1',JSON.stringify(order))}
 const total=()=>Object.entries(order).reduce((s,[k,q])=>s+all[k].p*q,0);
 const qty=()=>Object.values(order).reduce((s,q)=>s+q,0);
 function setBtn(k){const b=btns[k];if(!b)return;const q=order[k]||0;b.classList.toggle('has',q>0);b.textContent=q>0?q:'+';b.setAttribute('aria-label',(q>0?q+' in order. Add another ':'Add ')+all[k].n)}
+function rows(){$('rows').innerHTML=Object.entries(order).map(([k,q])=>`<div class="row"><span>${esc(all[k].n)}<em>${esc(all[k].c.n)} · ₹${all[k].p} each</em></span><div class="qt"><button data-m="${k}" aria-label="Remove one ${esc(all[k].n)}">−</button><b>${q}</b><button data-a="${k}" aria-label="Add one ${esc(all[k].n)}">+</button></div></div>`).join('');$('st').textContent='₹'+total()}
 function paint(k){
  if(k)setBtn(k);else Object.keys(btns).forEach(setBtn);
  const n=qty();$('bar').hidden=n===0;$('bc').textContent=n+(n===1?' item':' items');$('bt').textContent='₹'+total();
  if(!$('sheet').hidden)rows();
- if(n===0)$('sheet').hidden=true;
+ if(n===0)closeS();
  save();
 }
-function rows(){$('rows').innerHTML=Object.entries(order).map(([k,q])=>`<div class="row"><span>${esc(all[k].n)}<em>${esc(all[k].c.n)} · ₹${all[k].p} each</em></span><div class="qt"><button data-m="${k}" aria-label="Remove one ${esc(all[k].n)}">−</button><b>${q}</b><button data-a="${k}" aria-label="Add one ${esc(all[k].n)}">+</button></div></div>`).join('');$('st').textContent='₹'+total()}
+const lock=on=>{document.documentElement.style.overflow=on?'hidden':''};
+function openS(){rows();$('sheet').hidden=false;lock(true);$('close').focus()}
+function closeS(){if($('sheet').hidden)return;$('sheet').hidden=true;lock(false)}
 const add=k=>{order[k]=(order[k]||0)+1;paint(k)};
 const sub=k=>{order[k]=(order[k]||0)-1;if(order[k]<=0)delete order[k];paint(k)};
 $('menu').addEventListener('click',e=>{const b=e.target.closest('.add');if(b)add(b.dataset.id)});
 $('rows').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.dataset.a?add(b.dataset.a):sub(b.dataset.m)});
-const lock=on=>{document.documentElement.style.overflow=on?'hidden':''};
-const openS=()=>{rows();$('sheet').hidden=false;lock(true);$('close').focus()};
-const closeS=()=>{$('sheet').hidden=true;lock(false)};
 $('open').addEventListener('click',openS);
 $('close').addEventListener('click',()=>{closeS();$('open').focus()});
 $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeS()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)closeS()});
-$('clear').addEventListener('click',()=>{order={};paint();closeS()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeS()});
+$('clear').addEventListener('click',()=>{order={};paint()});
 
-// search + filter
+// search + new filter
 let newOnly=false;
 function filter(){
  const q=$('q').value.trim().toLowerCase();let shown=0;
@@ -229,38 +234,40 @@ function filter(){
   s.querySelectorAll('.it').forEach(a=>{const ok=(!q||a.dataset.k.includes(q))&&(!newOnly||all[a.dataset.id].nw);a.hidden=!ok;if(ok)any++});
   s.querySelectorAll('.grp').forEach(g=>{g.hidden=!!(q||newOnly)});
   s.hidden=!any;shown+=any;
-  const l=document.querySelector(`nav a[data-c="${s.id}"]`);if(l)l.hidden=!any});
+  const l=strip.querySelector(`a[data-c="${s.id}"]`);if(l)l.hidden=!any});
  $('none').hidden=shown>0;
 }
+const strip=$('nav');
 let ft;$('q').addEventListener('input',()=>{clearTimeout(ft);ft=setTimeout(filter,120)});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter')e.currentTarget.blur()});
 $('newOnly').addEventListener('click',e=>{newOnly=!newOnly;e.currentTarget.setAttribute('aria-pressed',newOnly);filter()});
 
-// active section chip: scrolls only the chip row, never the page
-const strip=$('nav'),links=[...strip.querySelectorAll('a')];let cur='';
+// active section chip: moves only the chip row
+const links=[...strip.querySelectorAll('a')];let cur='';
 function setOn(id){if(id===cur)return;cur=id;let a=null;
  links.forEach(l=>{const on=l.dataset.c===id;l.classList.toggle('on',on);if(on)a=l});
- if(a)strip.scrollTo({left:a.offsetLeft-(strip.clientWidth-a.offsetWidth)/2,behavior:still?'auto':'smooth'})}
-const spy=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting)setOn(en.target.id)},{rootMargin:'-80px 0px -70% 0px'});
+ if(a)strip.scrollTo({left:a.offsetLeft-strip.offsetLeft-(strip.clientWidth-a.offsetWidth)/2,behavior:still?'auto':'smooth'})}
+const spy=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting)setOn(en.target.id)},{rootMargin:'-125px 0px -65% 0px'});
 document.querySelectorAll('.cat').forEach(s=>spy.observe(s));
 paint();
 
-// snow: header only, paused when the header is off screen or the tab is hidden
+// snowfall over the scene only; pauses when off screen or tab hidden
 const hero=$('hero'),cv=$('snow'),cx=cv.getContext('2d');
 let W=0,H=0,fl=[],run=false,raf=0,last=0;
 function size(){const r=Math.min(devicePixelRatio||1,2),w=hero.clientWidth,h=hero.clientHeight;if(w===W&&h===H)return;
  const sx=W?w/W:1,sy=H?h/H:1;W=w;H=h;cv.width=Math.round(W*r);cv.height=Math.round(H*r);cx.setTransform(r,0,0,r,0,0);
- if(!fl.length){const n=Math.round(Math.min(70,W/12));fl=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2.4,s:.35+Math.random()*.8,p:Math.random()*6.28}))}
+ if(!fl.length){const n=Math.round(Math.min(80,W/11));fl=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2.4,s:.3+Math.random()*.7,p:Math.random()*6.28}))}
  else fl.forEach(f=>{f.x*=sx;f.y*=sy});
  if(!run)draw(0,0)}
 function draw(t,dt){cx.clearRect(0,0,W,H);cx.fillStyle='#fff';
- for(const f of fl){if(dt){f.y+=f.s*dt;f.x+=Math.sin(t/1400+f.p)*.3*dt;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}}
-  cx.globalAlpha=.35+f.r/5;cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fill()}cx.globalAlpha=1}
+ for(const f of fl){if(dt){f.y+=f.s*dt;f.x+=Math.sin(t/1500+f.p)*.3*dt;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}}
+  cx.globalAlpha=.55+f.r/6;cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fill()}cx.globalAlpha=1}
 function loop(t){const dt=last?Math.min((t-last)/16.67,3):1;last=t;draw(t,dt);if(run)raf=requestAnimationFrame(loop)}
 function start(){if(run||still)return;run=true;last=0;raf=requestAnimationFrame(loop)}
 function stop(){run=false;cancelAnimationFrame(raf)}
 const heroSize=new ResizeObserver(size);heroSize.observe(hero);
 const heroSeen=new IntersectionObserver(es=>{es[0].isIntersecting&&!document.hidden?start():stop()});heroSeen.observe(hero);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else{const r=hero.getBoundingClientRect();if(r.bottom>0)start()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else if(hero.getBoundingClientRect().bottom>0)start()});
 size();
 }
 </script>
