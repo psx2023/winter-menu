@@ -1,4 +1,4 @@
-# Winter menu
+# 7th Heaven · Winter menu
 
 Digital café menu with a Christmas and winter theme.
 
