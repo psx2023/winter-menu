@@ -7,11 +7,11 @@
 <meta name="description" content="7th Heaven winter menu: pizzas, momos, burgers, munchies, Indo-Chinese, cold coffee, shakes and waffles.">
 <meta property="og:title" content="7th Heaven · Winter menu">
 <meta property="og:description" content="Pizzas, momos, burgers, munchies, shakes and waffles. Tap to browse and build your order.">
-<meta name="claude:search" content="The 7th Heaven winter menu, opening on an illustrated Christmas landscape with twinkling fairy lights, Santa's sleigh crossing the sky, chimney smoke from a glowing cabin, pine trees and falling snow, in frost white, ice blue, deep pine and holly red. Search and section buttons stay pinned at the top; diners filter new items and tap plus to build an order with a running total to show at the counter. Covers pizzas, momos, burgers, sandwiches, munchies, Indo-Chinese dishes, cold coffee, shakes, floats and waffles. Also a digital menu, QR menu or holiday menu.">
+<meta name="claude:search" content="The 7th Heaven winter menu, with its name in snowy script dripping icicles, opening on a twilight Christmas landscape with twinkling fairy lights, Santa's sleigh crossing the sky, chimney smoke from a glowing cabin, pine trees and falling snow, in frost white, ice blue, deep pine and holly red. Search and section buttons stay pinned at the top; diners filter new items and tap plus to build an order with a running total to show at the counter. Covers pizzas, momos, burgers, sandwiches, munchies, Indo-Chinese dishes, cold coffee, shakes, floats and waffles. Also a digital menu, QR menu or holiday menu.">
 <meta name="theme-color" content="#f3f7fa">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Yellowtail&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#f3f7fa;--bg2:#e8eff4;--card:#fff;--ink:#102a33;--mute:#5a727c;--berry:#b3243a;--pine:#1f4b4a;--line:#d4e0e8}
 *{box-sizing:border-box;min-width:0}
@@ -28,12 +28,13 @@ button{font:inherit;cursor:pointer;touch-action:manipulation}
 <body>
 
 <style>
-.hero{position:relative;height:clamp(400px,48vw,500px);overflow:hidden;isolation:isolate}
+.hero{position:relative;height:clamp(430px,50vw,560px);overflow:hidden;isolation:isolate}
 .hero svg.scene,.hero svg.lay,#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.hero .t{position:absolute;top:clamp(58px,7vw,84px);left:0;right:0;z-index:3;animation:in .8s ease-out both}
-@keyframes in{from{opacity:0;transform:translateY(10px)}}
-.hero small{display:block;font-weight:700;font-size:14px;color:var(--pine);margin-bottom:4px}
-.hero h1{font-size:clamp(50px,8vw,60px);font-style:normal}
+.hero .t{position:absolute;top:clamp(54px,6vw,72px);left:0;right:0;z-index:3}
+.hero small{display:block;font-weight:700;font-size:14px;color:#cfe3ef;margin-bottom:0}
+.hero h1{margin:0 0 0 -2%;line-height:0}
+.logo{display:block;width:clamp(320px,50vw,580px);height:auto;overflow:visible;will-change:transform}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .lay{will-change:transform,opacity}
 .glow{animation:flick 2.6s ease-in-out infinite alternate}
 @keyframes flick{0%{opacity:.55}40%{opacity:1}55%{opacity:.75}100%{opacity:.95}}
@@ -47,13 +48,13 @@ button{font:inherit;cursor:pointer;touch-action:manipulation}
 .bulb{position:absolute;width:10px;height:15px;margin-left:-5px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;will-change:opacity;animation:tw 1.8s ease-in-out infinite alternate}
 .bulb::before{content:"";position:absolute;left:2px;top:-4px;width:6px;height:5px;background:#2b3a40;border-radius:2px}
 @keyframes tw{from{opacity:.3}to{opacity:1}}
-@media(max-width:600px){.bulb.o{display:none}.sleigh{top:190px;width:110px}}
-.hero p{margin:10px 0 0;max-width:24em;color:#2e4a54;font-size:16px}
+@media(max-width:600px){.bulb.o{display:none}.sleigh{top:230px;width:110px}}
+.hero p{margin:-6px 0 0;max-width:24em;color:#e6f1f7;font-size:16px;text-shadow:0 1px 3px #0b1f2c80}
 </style>
 <header class="hero" id="hero">
   <svg class="scene" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b6d1e1"/><stop offset="1" stop-color="#eaf2f7"/></linearGradient>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#132c42"/><stop offset=".55" stop-color="#4a7592"/><stop offset="1" stop-color="#c9dce8"/></linearGradient>
       <radialGradient id="glow"><stop offset="0" stop-color="#ffd47a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd47a" stop-opacity="0"/></radialGradient>
       <symbol id="pine" viewBox="0 0 100 160">
         <rect x="44" y="140" width="12" height="20" fill="#4a2a22"/>
@@ -64,7 +65,7 @@ button{font:inherit;cursor:pointer;touch-action:manipulation}
       </symbol>
     </defs>
     <rect width="1200" height="460" fill="url(#sky)"/>
-    <circle cx="980" cy="108" r="84" fill="#fff" opacity=".18"/><circle cx="980" cy="108" r="44" fill="#fff" opacity=".8"/>
+    <circle cx="980" cy="108" r="80" fill="#fff" opacity=".07"/><circle cx="980" cy="108" r="44" fill="#f4f1e6" opacity=".92"/>
     <path d="M0 300 L120 228 L210 268 L330 188 L450 258 L560 204 L690 268 L800 214 L930 250 L1040 198 L1200 258 L1200 460 L0 460Z" fill="#cbdce7"/>
     <path d="M0 340 L160 252 L260 300 L400 228 L520 310 L640 262 L760 322 L900 248 L1040 320 L1200 278 L1200 460 L0 460Z" fill="#a9c3d2"/>
     <g fill="#fff"><path d="M160 252 L134 267 L148 266 L159 276 L171 265 L187 268Z"/><path d="M400 228 L370 245 L386 244 L399 256 L412 243 L430 246Z"/><path d="M900 248 L872 264 L887 263 L899 274 L911 262 L928 265Z"/></g>
@@ -87,13 +88,13 @@ button{font:inherit;cursor:pointer;touch-action:manipulation}
   <svg class="lay puff" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="772" cy="236" r="11" fill="#fff"/></svg>
   <svg class="lay puff" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="768" cy="238" r="8" fill="#fff"/></svg>
   <svg class="sleigh" viewBox="0 0 160 60" aria-hidden="true">
-    <g fill="#24414b" opacity=".75">
+    <g fill="#f3d68e">
       <ellipse cx="22" cy="32" rx="13" ry="5.5"/><path d="M31 30 L37 19 L44 17 L45 20 L40 22 L35 32Z"/>
       <ellipse cx="62" cy="32" rx="13" ry="5.5"/><path d="M71 30 L77 19 L84 17 L85 20 L80 22 L75 32Z"/>
       <path d="M100 30 H134 Q146 30 148 16 L153 16 Q151 38 132 38 H100Z"/><circle cx="122" cy="17" r="5"/><path d="M114 30 Q114 21 122 22 Q131 21 130 30Z"/>
     </g>
     <circle cx="45" cy="19" r="2.4" fill="#b3243a"/>
-    <g stroke="#24414b" stroke-opacity=".75" stroke-width="1.8" stroke-linecap="round" fill="none">
+    <g stroke="#f3d68e" stroke-width="1.8" stroke-linecap="round" fill="none">
       <path d="M13 36 l-4 8 M17 36 l-1 9 M27 36 l2 9 M31 35 l5 7 M53 36 l-4 8 M57 36 l-1 9 M67 36 l2 9 M71 35 l5 7"/>
       <path d="M40 17 l-2 -6 M40 17 l4 -6 M80 17 l-2 -6 M80 17 l4 -6"/>
       <path d="M44 21 Q72 14 84 21 Q100 22 104 30"/><path d="M96 43 H140 Q150 43 154 36"/><path d="M106 38 v5 M128 38 v5"/>
@@ -102,9 +103,23 @@ button{font:inherit;cursor:pointer;touch-action:manipulation}
   <canvas id="snow" aria-hidden="true"></canvas>
   <div class="lights" id="lights" aria-hidden="true"></div>
   <div class="t g"><div class="wrap">
-    <small>Winter menu · 2026</small>
-    <h1>7th Heaven</h1>
-    <p>Tap <b>+</b> to build your order, then show it at the counter.</p>
+    <small>Winter menu 2026 · tap + to build your order</small>
+    <h1><span class="sr">7th Heaven</span><svg class="logo" viewBox="0 20 723 290" role="img" aria-label="7th Heaven"><defs><style>.hl{fill:none;stroke:#fff;stroke-width:1.4;stroke-opacity:.8}.dr{fill:#d6ecf7}</style>
+<filter id="snowy" x="-4%" y="-8%" width="108%" height="120%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="1" seed="9" result="g"/>
+<feColorMatrix in="g" type="matrix" values="0 0 0 0 .66 0 0 0 0 .8 0 0 0 0 .9 0 0 0 2 -1.3" result="gc"/>
+<feComposite in="gc" in2="d" operator="in" result="gi"/>
+<feMerge><feMergeNode in="d"/><feMergeNode in="gi"/></feMerge></filter>
+<filter id="frost" x="-4%" y="-8%" width="108%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter>
+<linearGradient id="ice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4fbff" stop-opacity=".95"/><stop offset=".55" stop-color="#bfe0f2" stop-opacity=".8"/><stop offset="1" stop-color="#8ec3e0" stop-opacity=".35"/></linearGradient>
+</defs>
+<text font-family="Yellowtail,cursive" font-size="170" x="40" y="175" fill="#7fa9c0" stroke="#7fa9c0" stroke-width="17" stroke-linejoin="round" transform="translate(0 8)" filter="url(#frost)" aria-hidden="true">7th Heaven</text>
+<g fill="url(#ice)" stroke="#a9d3ea" stroke-width="1" stroke-opacity=".7"><path d="M45.9 176 Q49.9 191.9 52 205 Q54.1 191.9 58.1 176Z"/><path d="M49.9 179 Q50.8 190.5 51.6 201" class="hl"/><path d="M98.6 173 Q102.1 184.6 104 194 Q105.9 184.6 109.4 173Z"/><path d="M102.1 176 Q102.9 183.5 103.6 190" class="hl"/><path d="M123.2 177 Q128.3 203.4 131 225 Q133.7 203.4 138.8 177Z"/><path d="M128.3 180 Q129.4 201.0 130.6 221" class="hl"/><ellipse cx="131" cy="231" rx="2.2" ry="3.2" class="dr"/><path d="M167.9 176 Q171.9 191.9 174 205 Q176.1 191.9 180.1 176Z"/><path d="M171.9 179 Q172.8 190.5 173.6 201" class="hl"/><path d="M185.6 178 Q189.1 189.6 191 199 Q192.9 189.6 196.4 178Z"/><path d="M189.1 181 Q189.9 188.5 190.6 195" class="hl"/><path d="M199.2 168 Q204.3 194.4 207 216 Q209.7 194.4 214.8 168Z"/><path d="M204.3 171 Q205.4 192.0 206.6 212" class="hl"/><ellipse cx="207" cy="222" rx="2.2" ry="3.2" class="dr"/><path d="M244.2 174 Q248.6 194.3 251 211 Q253.4 194.3 257.8 174Z"/><path d="M248.6 177 Q249.6 192.5 250.6 207" class="hl"/><path d="M307.0 177 Q314.8 228.7 319 271 Q323.2 228.7 331.0 177Z"/><path d="M314.8 180 Q316.6 224.0 318.6 267" class="hl"/><ellipse cx="319" cy="277" rx="2.2" ry="3.2" class="dr"/><path d="M328.9 170 Q332.9 185.9 335 199 Q337.1 185.9 341.1 170Z"/><path d="M332.9 173 Q333.8 184.5 334.6 195" class="hl"/><path d="M357.9 171 Q363.8 205.1 367 233 Q370.2 205.1 376.1 171Z"/><path d="M363.8 174 Q365.2 202.0 366.6 229" class="hl"/><ellipse cx="367" cy="239" rx="2.2" ry="3.2" class="dr"/><path d="M381.2 179 Q385.6 199.3 388 216 Q390.4 199.3 394.8 179Z"/><path d="M385.6 182 Q386.6 197.5 387.6 212" class="hl"/><path d="M409.9 168 Q413.9 183.9 416 197 Q418.1 183.9 422.1 168Z"/><path d="M413.9 171 Q414.8 182.5 415.6 193" class="hl"/><path d="M439.6 174 Q443.1 185.6 445 195 Q446.9 185.6 450.4 174Z"/><path d="M443.1 177 Q443.9 184.5 444.6 191" class="hl"/><path d="M458.9 176 Q462.9 191.9 465 205 Q467.1 191.9 471.1 176Z"/><path d="M462.9 179 Q463.8 190.5 464.6 201" class="hl"/><path d="M489.6 178 Q493.1 189.6 495 199 Q496.9 189.6 500.4 178Z"/><path d="M493.1 181 Q493.9 188.5 494.6 195" class="hl"/><path d="M513.5 165 Q520.3 207.9 524 243 Q527.7 207.9 534.5 165Z"/><path d="M520.3 168 Q521.9 204.0 523.6 239" class="hl"/><ellipse cx="524" cy="249" rx="2.2" ry="3.2" class="dr"/><path d="M545.2 171 Q549.6 191.3 552 208 Q554.4 191.3 558.8 171Z"/><path d="M549.6 174 Q550.6 189.5 551.6 204" class="hl"/><path d="M573.2 178 Q577.6 198.3 580 215 Q582.4 198.3 586.8 178Z"/><path d="M577.6 181 Q578.6 196.5 579.6 211" class="hl"/><path d="M592.9 174 Q596.9 189.9 599 203 Q601.1 189.9 605.1 174Z"/><path d="M596.9 177 Q597.8 188.5 598.6 199" class="hl"/><path d="M632.2 169 Q636.6 189.3 639 206 Q641.4 189.3 645.8 169Z"/><path d="M636.6 172 Q637.6 187.5 638.6 202" class="hl"/><path d="M653.0 175 Q660.8 226.7 665 269 Q669.2 226.7 677.0 175Z"/><path d="M660.8 178 Q662.6 222.0 664.6 265" class="hl"/><ellipse cx="665" cy="275" rx="2.2" ry="3.2" class="dr"/></g>
+<text font-family="Yellowtail,cursive" font-size="170" x="40" y="175" fill="#e4f0f7" stroke="#e4f0f7" stroke-width="15" stroke-linejoin="round" filter="url(#snowy)" aria-hidden="true">7th Heaven</text>
+<text font-family="Yellowtail,cursive" font-size="170" x="40" y="175" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" transform="translate(-1 -3)" filter="url(#snowy)" aria-hidden="true">7th Heaven</text>
+</svg></h1>
   </div></div>
 </header>
 
@@ -130,7 +145,7 @@ nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid
 .cat:nth-of-type(even){background:var(--bg2)}
 .cat header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
 .fl{width:20px;height:20px;color:var(--berry);flex:none}
-.cat h2{font-size:clamp(36px,5.5vw,46px)}
+.cat h2{font-family:Yellowtail,"Cormorant Garamond",cursive;font-weight:400;font-size:clamp(38px,5.5vw,48px);color:var(--ink);text-shadow:0 3px 0 #c5dbe7;letter-spacing:.2px}
 .cat header p{margin:0;color:var(--mute);font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:20px}
 .cat header .n{margin-left:auto;font-size:14px;color:var(--mute)}
 .tag{background:var(--berry);color:#fff;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px}
@@ -154,11 +169,18 @@ ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(
 
 <style>
 footer{background:var(--pine);color:#cfe0dd;text-align:center;font-size:15px;padding-block:48px 130px}
-footer h2{color:#fff;font-size:44px;margin-bottom:8px}
+footer h2{color:#fff;font-size:30px;font-style:italic;font-weight:600;margin-bottom:0}
+footer .logo{width:min(340px,80%);margin:0 auto 6px}
 footer p{margin:4px auto;max-width:40em}
 </style>
 <footer class="g"><div class="wrap">
-  <h2>Happy holidays from 7th Heaven</h2>
+  <h2>Happy holidays from</h2>
+  <svg class="logo" viewBox="0 20 723 290" role="img" aria-label="7th Heaven">
+<text font-family="Yellowtail,cursive" font-size="170" x="40" y="175" fill="#7fa9c0" stroke="#7fa9c0" stroke-width="17" stroke-linejoin="round" transform="translate(0 8)" filter="url(#frost)" aria-hidden="true">7th Heaven</text>
+<g fill="url(#ice)" stroke="#a9d3ea" stroke-width="1" stroke-opacity=".7"><path d="M45.9 176 Q49.9 191.9 52 205 Q54.1 191.9 58.1 176Z"/><path d="M49.9 179 Q50.8 190.5 51.6 201" class="hl"/><path d="M98.6 173 Q102.1 184.6 104 194 Q105.9 184.6 109.4 173Z"/><path d="M102.1 176 Q102.9 183.5 103.6 190" class="hl"/><path d="M123.2 177 Q128.3 203.4 131 225 Q133.7 203.4 138.8 177Z"/><path d="M128.3 180 Q129.4 201.0 130.6 221" class="hl"/><ellipse cx="131" cy="231" rx="2.2" ry="3.2" class="dr"/><path d="M167.9 176 Q171.9 191.9 174 205 Q176.1 191.9 180.1 176Z"/><path d="M171.9 179 Q172.8 190.5 173.6 201" class="hl"/><path d="M185.6 178 Q189.1 189.6 191 199 Q192.9 189.6 196.4 178Z"/><path d="M189.1 181 Q189.9 188.5 190.6 195" class="hl"/><path d="M199.2 168 Q204.3 194.4 207 216 Q209.7 194.4 214.8 168Z"/><path d="M204.3 171 Q205.4 192.0 206.6 212" class="hl"/><ellipse cx="207" cy="222" rx="2.2" ry="3.2" class="dr"/><path d="M244.2 174 Q248.6 194.3 251 211 Q253.4 194.3 257.8 174Z"/><path d="M248.6 177 Q249.6 192.5 250.6 207" class="hl"/><path d="M307.0 177 Q314.8 228.7 319 271 Q323.2 228.7 331.0 177Z"/><path d="M314.8 180 Q316.6 224.0 318.6 267" class="hl"/><ellipse cx="319" cy="277" rx="2.2" ry="3.2" class="dr"/><path d="M328.9 170 Q332.9 185.9 335 199 Q337.1 185.9 341.1 170Z"/><path d="M332.9 173 Q333.8 184.5 334.6 195" class="hl"/><path d="M357.9 171 Q363.8 205.1 367 233 Q370.2 205.1 376.1 171Z"/><path d="M363.8 174 Q365.2 202.0 366.6 229" class="hl"/><ellipse cx="367" cy="239" rx="2.2" ry="3.2" class="dr"/><path d="M381.2 179 Q385.6 199.3 388 216 Q390.4 199.3 394.8 179Z"/><path d="M385.6 182 Q386.6 197.5 387.6 212" class="hl"/><path d="M409.9 168 Q413.9 183.9 416 197 Q418.1 183.9 422.1 168Z"/><path d="M413.9 171 Q414.8 182.5 415.6 193" class="hl"/><path d="M439.6 174 Q443.1 185.6 445 195 Q446.9 185.6 450.4 174Z"/><path d="M443.1 177 Q443.9 184.5 444.6 191" class="hl"/><path d="M458.9 176 Q462.9 191.9 465 205 Q467.1 191.9 471.1 176Z"/><path d="M462.9 179 Q463.8 190.5 464.6 201" class="hl"/><path d="M489.6 178 Q493.1 189.6 495 199 Q496.9 189.6 500.4 178Z"/><path d="M493.1 181 Q493.9 188.5 494.6 195" class="hl"/><path d="M513.5 165 Q520.3 207.9 524 243 Q527.7 207.9 534.5 165Z"/><path d="M520.3 168 Q521.9 204.0 523.6 239" class="hl"/><ellipse cx="524" cy="249" rx="2.2" ry="3.2" class="dr"/><path d="M545.2 171 Q549.6 191.3 552 208 Q554.4 191.3 558.8 171Z"/><path d="M549.6 174 Q550.6 189.5 551.6 204" class="hl"/><path d="M573.2 178 Q577.6 198.3 580 215 Q582.4 198.3 586.8 178Z"/><path d="M577.6 181 Q578.6 196.5 579.6 211" class="hl"/><path d="M592.9 174 Q596.9 189.9 599 203 Q601.1 189.9 605.1 174Z"/><path d="M596.9 177 Q597.8 188.5 598.6 199" class="hl"/><path d="M632.2 169 Q636.6 189.3 639 206 Q641.4 189.3 645.8 169Z"/><path d="M636.6 172 Q637.6 187.5 638.6 202" class="hl"/><path d="M653.0 175 Q660.8 226.7 665 269 Q669.2 226.7 677.0 175Z"/><path d="M660.8 178 Q662.6 222.0 664.6 265" class="hl"/><ellipse cx="665" cy="275" rx="2.2" ry="3.2" class="dr"/></g>
+<text font-family="Yellowtail,cursive" font-size="170" x="40" y="175" fill="#e4f0f7" stroke="#e4f0f7" stroke-width="15" stroke-linejoin="round" filter="url(#snowy)" aria-hidden="true">7th Heaven</text>
+<text font-family="Yellowtail,cursive" font-size="170" x="40" y="175" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" transform="translate(-1 -3)" filter="url(#snowy)" aria-hidden="true">7th Heaven</text>
+</svg>
   <p>All prices in ₹. Packaged drinks are sold at MRP. Calorie counts are approximate, per serving.</p>
   <p>Ask at the counter about ingredients if you have any allergies.</p>
 </div></footer>
